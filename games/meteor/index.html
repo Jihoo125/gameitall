@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Meteor Dodge: Danmaku - GameItAll</title>
+    <meta
+      name="description"
+      content="Meteor Dodge is a Touhou-inspired bullet hell: dodge intricate danmaku patterns, graze bullets for score, and capture boss spell cards across four difficulties."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/meteor/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="meteor.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="meteor-core.js" defer></script>
+    <script src="meteor.js" defer></script>
+  </head>
+  <body class="game-page meteor-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="meteor-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="meteor-title">Meteor Dodge <span class="meteor-sub">Danmaku</span></h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Meteor Dodge bullet hell game">
+        <div class="g-toolbar">
+          <p class="g-hint">Arrows/WASD move · Shift focus (shows hitbox) · Z/Space fire · X bomb · Esc pause. Touch: drag to fly, second finger bombs.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-restart>Restart</button>
+            <button class="g-button" type="button" data-mute aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>HiScore</span>
+            <strong data-best>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Stage</span>
+            <strong data-stage>1-1</strong>
+          </div>
+          <div class="g-stat">
+            <span>Time</span>
+            <strong data-time>0.0s</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <canvas class="meteor-board" data-board width="480" height="600" role="img" aria-label="Meteor Dodge danmaku field"></canvas>
+          <div class="meteor-touch-actions">
+            <button class="g-button" type="button" data-touch-focus aria-pressed="false">Focus</button>
+            <button class="g-button" type="button" data-touch-bomb>Bomb</button>
+          </div>
+          <div class="g-overlay" data-overlay>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="meteor-overlay-title">
+              <p class="eyebrow" data-overlay-kicker>Meteor Dodge · Danmaku</p>
+              <h2 id="meteor-overlay-title" data-overlay-title>Enter the shower</h2>
+              <p data-overlay-text>Dodge intricate bullet patterns, graze for score, and capture the boss's spell cards.</p>
+              <div class="meteor-diff-row" data-diff-row role="group" aria-label="Difficulty">
+                <button class="g-button" type="button" data-diff="easy" aria-pressed="false">Easy</button>
+                <button class="g-button primary" type="button" data-diff="normal" aria-pressed="true">Normal</button>
+                <button class="g-button" type="button" data-diff="hard" aria-pressed="false">Hard</button>
+                <button class="g-button" type="button" data-diff="lunatic" aria-pressed="false">Lunatic</button>
+              </div>
+              <div class="g-overlay-actions">
+                <button class="g-button" type="button" data-overlay-continue hidden>Continue (C)</button>
+                <button class="g-button primary" type="button" data-overlay-start>Start</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

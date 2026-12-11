@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Signal Sweep - GameItAll</title>
+    <meta
+      name="description"
+      content="Signal Sweep is a browser logic game about rotating network tiles to connect every endpoint before sync runs out."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/signal/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="signal.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="signal.js" defer></script>
+  </head>
+  <body class="game-page signal-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="signal-layout">
+      <section class="signal-titlebar" aria-labelledby="signal-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="signal-title">Signal Sweep</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="signal-game" aria-label="Signal Sweep game">
+        <div class="signal-toolbar">
+          <div class="signal-levels" data-level-tabs aria-label="Levels"></div>
+          <div class="signal-actions">
+            <button class="icon-button" type="button" data-undo title="Undo" aria-label="Undo last rotation">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 14 4 9l5-5"></path>
+                <path d="M4 9h10a6 6 0 1 1 0 12h-2"></path>
+              </svg>
+            </button>
+            <button class="icon-button" type="button" data-pulse title="Pulse scan" aria-label="Pulse scan">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"></path>
+              </svg>
+            </button>
+            <button class="icon-button" type="button" data-restart title="Restart" aria-label="Restart level">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M20 12a8 8 0 1 1-2.34-5.66"></path>
+                <path d="M20 4v6h-6"></path>
+              </svg>
+            </button>
+            <button class="signal-button" type="button" data-mute aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <div class="signal-hud" aria-label="Game status">
+          <div class="signal-stat">
+            <span>Level</span>
+            <strong data-level-name></strong>
+          </div>
+          <div class="signal-stat">
+            <span>Moves</span>
+            <strong data-moves>0</strong>
+          </div>
+          <div class="signal-stat">
+            <span>Sync</span>
+            <strong data-sync>0</strong>
+          </div>
+          <div class="signal-stat">
+            <span>Links</span>
+            <strong data-links>0/0</strong>
+          </div>
+          <p class="signal-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="signal-stage">
+          <aside class="signal-side" aria-label="Signal panels">
+            <section class="signal-panel" aria-label="Endpoint panel">
+              <div class="panel-heading">
+                <span>Endpoints</span>
+                <strong data-target-count></strong>
+              </div>
+              <div class="target-list" data-target-list></div>
+            </section>
+
+            <section class="signal-panel signal-trace-panel" aria-label="Trace panel">
+              <div class="panel-heading">
+                <span>Trace</span>
+                <strong data-trace-state>Ready</strong>
+              </div>
+              <div class="signal-log" data-log></div>
+            </section>
+          </aside>
+
+          <div class="signal-board-area">
+            <div class="signal-board" data-board role="grid" aria-label="Signal routing grid"></div>
+            <div class="signal-overlay" data-overlay hidden>
+              <div class="signal-dialog" role="dialog" aria-modal="true" aria-labelledby="signal-overlay-title">
+                <p class="eyebrow" data-overlay-kicker></p>
+                <h2 id="signal-overlay-title" data-overlay-title></h2>
+                <p data-overlay-text></p>
+                <div class="overlay-actions">
+                  <button class="signal-button" type="button" data-overlay-restart>Restart</button>
+                  <button class="signal-button primary" type="button" data-overlay-next>Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

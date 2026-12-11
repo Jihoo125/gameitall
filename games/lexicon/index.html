@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lexicon - GameItAll</title>
+    <meta
+      name="description"
+      content="Lexicon is a browser word game about deducing a hidden five-letter word in six guesses, with color-coded letter feedback."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/lexicon/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="lexicon.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="lexicon.js" defer></script>
+  </head>
+  <body class="game-page lexicon-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="lexicon-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="lexicon-title">Lexicon</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Lexicon game">
+        <div class="g-toolbar">
+          <p class="g-hint">Guess the hidden 5-letter word in 6 tries. Green = right spot, amber = wrong spot.</p>
+          <div class="g-actions">
+            <button class="g-button" type="button" data-mute aria-pressed="false">Mute</button>
+            <button class="g-button primary" type="button" data-new>New word</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Guess</span>
+            <strong data-guess>1 / 6</strong>
+          </div>
+          <div class="g-stat">
+            <span>Played</span>
+            <strong data-played>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Win %</span>
+            <strong data-winpct>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Streak</span>
+            <strong data-streak>0</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite">Guess the 5-letter word.</p>
+        </div>
+
+        <div class="g-stage">
+          <div class="lex-board" data-board aria-label="Guess board"></div>
+          <div class="lex-keyboard" data-keyboard aria-label="On-screen keyboard"></div>
+
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="lexicon-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="lexicon-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="lex-distribution" data-distribution aria-label="Guess distribution"></div>
+              <p class="lex-share-status" data-share-status role="status" aria-live="polite"></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Next word</button>
+                <button class="g-button" type="button" data-overlay-share>Copy result</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

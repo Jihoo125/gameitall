@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Beat Circles - GameItAll</title>
+    <meta
+      name="description"
+      content="Beat Circles is an osu!-style browser rhythm game with three prebuilt maps, Easy, Normal, and Hard difficulties, combos, accuracy grades, and saved best scores."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/beat-circles/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="beat-circles.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="maps.js" defer></script>
+    <script src="beat-circles.js" defer></script>
+  </head>
+  <body class="game-page beat-circles-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="bc-layout">
+      <section class="bc-titlebar" aria-labelledby="bc-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="bc-title">Beat Circles</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="bc-game" aria-label="Beat Circles rhythm game">
+        <div class="bc-toolbar">
+          <p class="bc-hint">
+            Click circles (or press Z / X) the moment the approach ring closes.
+            Esc pauses. Keep your HP up — misses drain it.
+          </p>
+          <div class="bc-actions">
+            <button class="bc-button" type="button" data-mute aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <!-- Song select -->
+        <div class="bc-menu" data-menu>
+          <div class="bc-song-list" data-song-list aria-label="Prebuilt maps"></div>
+          <div class="bc-detail">
+            <h2 data-detail-title>Emerald Dawn</h2>
+            <p class="bc-detail-meta" data-detail-meta></p>
+            <div class="bc-diff-list" data-diff-list aria-label="Difficulty"></div>
+            <p class="bc-best" data-best-line></p>
+            <button class="bc-button primary bc-start" type="button" data-start>Start map</button>
+            <p class="bc-controls">
+              Mouse / touch: aim and click · Keyboard: Z or X hits at the cursor ·
+              Esc or P: pause · Enter: retry after a result
+            </p>
+          </div>
+        </div>
+
+        <!-- Play HUD -->
+        <div class="bc-hud" data-hud hidden aria-label="Game status">
+          <span class="bc-hud-song" data-hud-song></span>
+          <div class="bc-hud-stats">
+            <div class="bc-stat"><span>Score</span><strong data-hud-score>0</strong></div>
+            <div class="bc-stat"><span>Acc</span><strong data-hud-acc>100.00%</strong></div>
+            <div class="bc-stat"><span>Combo</span><strong data-hud-combo>0x</strong></div>
+          </div>
+          <div class="bc-progress-track" aria-hidden="true"><i data-progress></i></div>
+        </div>
+
+        <!-- Playfield -->
+        <div class="bc-stage" data-stage hidden>
+          <canvas
+            data-canvas
+            aria-label="Rhythm playfield: hit the numbered circles in time with the music"
+          ></canvas>
+
+          <div class="bc-overlay" data-pause-overlay hidden>
+            <div class="bc-dialog" role="dialog" aria-modal="true" aria-labelledby="bc-pause-title">
+              <p class="eyebrow">Paused</p>
+              <h2 id="bc-pause-title">Take a breath</h2>
+              <p>The track is frozen right where you left it.</p>
+              <div class="bc-overlay-actions">
+                <button class="bc-button primary" type="button" data-resume>Resume</button>
+                <button class="bc-button" type="button" data-restart>Restart</button>
+                <button class="bc-button" type="button" data-quit>Quit to maps</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="bc-overlay" data-result-overlay hidden>
+            <div class="bc-dialog bc-result" role="dialog" aria-modal="true" aria-labelledby="bc-result-title">
+              <p class="eyebrow">Result</p>
+              <div class="bc-grade" data-result-grade data-grade="A">A</div>
+              <h2 id="bc-result-title" data-result-title></h2>
+              <p class="bc-record" data-result-record hidden>New best score!</p>
+              <dl class="bc-result-stats">
+                <div><dt>Score</dt><dd data-result-score>0</dd></div>
+                <div><dt>Accuracy</dt><dd data-result-acc>100%</dd></div>
+                <div><dt>Max combo</dt><dd data-result-combo>0x</dd></div>
+              </dl>
+              <div class="bc-counts" data-result-counts></div>
+              <div class="bc-overlay-actions">
+                <button class="bc-button primary" type="button" data-retry>Retry</button>
+                <button class="bc-button" type="button" data-back-to-menu>Change map</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <p class="bc-status sr-only" data-status role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

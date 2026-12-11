@@ -1,0 +1,97 @@
+.db-board {
+  display: grid;
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  grid-template-rows: repeat(11, minmax(0, 1fr));
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  padding: 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+  box-shadow: var(--shadow-sm);
+}
+
+.db-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ink);
+  place-self: center;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.db-edge {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  place-self: stretch;
+}
+
+.db-edge::after {
+  content: "";
+  position: absolute;
+  border-radius: 999px;
+  background: var(--hairline-cool);
+  transition: background 120ms ease;
+}
+
+.db-edge.db-h::after {
+  left: -50%;
+  right: -50%;
+  top: 50%;
+  height: 10px;
+  transform: translateY(-50%);
+}
+
+.db-edge.db-v::after {
+  top: -50%;
+  bottom: -50%;
+  left: 50%;
+  width: 10px;
+  transform: translateX(-50%);
+}
+
+.db-edge:hover:not(:disabled)::after,
+.db-edge:focus-visible::after {
+  background: rgba(62, 207, 142, 0.55);
+}
+
+.db-edge:disabled {
+  cursor: default;
+}
+
+.db-edge.is-you::after {
+  background: var(--primary);
+}
+
+.db-edge.is-cpu::after {
+  background: #171717;
+}
+
+.db-edge.is-last::after {
+  box-shadow: 0 0 0 2px rgba(62, 207, 142, 0.45);
+}
+
+.db-box {
+  border-radius: var(--radius-sm);
+  display: grid;
+  place-items: center;
+  font-size: clamp(11px, 2.6vw, 16px);
+  font-weight: 700;
+  margin: 4px;
+  background: transparent;
+  transition: background 160ms ease;
+}
+
+.db-box.is-you {
+  background: rgba(62, 207, 142, 0.25);
+  color: var(--primary-deep);
+}
+
+.db-box.is-cpu {
+  background: rgba(23, 23, 23, 0.12);
+  color: #171717;
+}

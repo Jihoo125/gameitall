@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Gem Swap - GameItAll</title>
+    <meta
+      name="description"
+      content="Gem Swap is a browser match-3 puzzle where you swap adjacent gems to clear lines and hit the target score in 20 moves."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/match3/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="match3.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="match3.js" defer></script>
+  </head>
+  <body class="game-page match3-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="match3-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="match3-title">Gem Swap</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Gem Swap game">
+        <div class="g-toolbar">
+          <p class="g-hint">Click a gem, then an adjacent gem to swap. Match 3+ in a line — reach the target before moves run out.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-reset>New game</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Moves left</span>
+            <strong data-moves>20</strong>
+          </div>
+          <div class="g-stat">
+            <span>Target</span>
+            <strong data-target>1000</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best score</span>
+            <strong data-best>—</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="match3-board" data-board aria-label="Gem board"></div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="match3-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="match3-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Play again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

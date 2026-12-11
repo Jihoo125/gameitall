@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Block Blast! - GameItAll</title>
+    <meta
+      name="description"
+      content="Block Blast! is a browser block puzzle game about placing pieces, clearing lines, and building combo scores."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/block-blast/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="block-blast.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="block-blast.js" defer></script>
+  </head>
+  <body class="game-page block-blast-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="game-shell">
+      <section class="score-column" aria-label="Game stats">
+        <div class="brand-lockup">
+          <p class="eyebrow">Block Puzzle</p>
+          <h1>Block Blast!</h1>
+        </div>
+
+        <div class="score-tile">
+          <span>Score</span>
+          <strong id="score">0</strong>
+        </div>
+
+        <div class="metric-grid">
+          <div class="metric">
+            <span>Best</span>
+            <strong id="best-score">0</strong>
+          </div>
+          <div class="metric">
+            <span>Combo</span>
+            <strong id="combo">0</strong>
+          </div>
+          <div class="metric">
+            <span>Lines</span>
+            <strong id="lines">0</strong>
+          </div>
+          <div class="metric">
+            <span>Level</span>
+            <strong id="level">1</strong>
+          </div>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="Game mode">
+          <button class="mode-button is-active" type="button" data-mode="classic" role="tab" aria-selected="true">
+            Classic
+          </button>
+          <button class="mode-button" type="button" data-mode="adventure" role="tab" aria-selected="false">
+            Adventure
+          </button>
+        </div>
+
+        <div class="goal-panel" id="goal-panel" hidden>
+          <div class="goal-row">
+            <span>Goal</span>
+            <strong><span id="goal-progress">0</span>/<span id="goal-total">8</span></strong>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="goal-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="board-column" aria-label="Game board">
+        <div class="board-topline">
+          <p class="status-pill" id="status-pill">Classic</p>
+          <div class="topline-actions">
+            <button class="icon-action" id="restart-top" type="button" aria-label="New game">
+              <span aria-hidden="true">↻</span>
+            </button>
+            <button class="icon-action" type="button" data-mute aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <div class="board-wrap">
+          <div class="board" id="board" aria-label="8x8 block board"></div>
+        </div>
+
+        <p class="turn-message" id="turn-message" aria-live="polite">Ready</p>
+      </section>
+
+      <section class="piece-column" aria-label="Next blocks">
+        <div class="piece-heading">
+          <span>Next blocks</span>
+          <span id="piece-count">3</span>
+        </div>
+
+        <div class="pieces" id="pieces"></div>
+
+        <button class="primary-action" id="new-game" type="button">
+          <span aria-hidden="true">↻</span>
+          <span>New game</span>
+        </button>
+      </section>
+    </main>
+
+    <div class="overlay" id="game-over" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="game-over-title">
+        <p class="eyebrow">Result</p>
+        <h2 id="game-over-title">Game over</h2>
+        <p class="modal-score"><span id="final-score">0</span> points</p>
+        <button class="primary-action" id="play-again" type="button">
+          <span aria-hidden="true">↻</span>
+          <span>Play again</span>
+        </button>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

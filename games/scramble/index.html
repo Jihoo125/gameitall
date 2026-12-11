@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Word Scramble - GameItAll</title>
+    <meta
+      name="description"
+      content="Word Scramble is a browser typing game about unscrambling shuffled letters into real words before the clock runs out."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/scramble/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="scramble.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="scramble.js" defer></script>
+  </head>
+  <body class="game-page scramble-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="scramble-layout">
+      <section class="scramble-titlebar" aria-labelledby="scramble-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="scramble-title">Word Scramble</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="scramble-game" aria-label="Word Scramble game">
+        <div class="scramble-toolbar">
+          <p class="scramble-hint">Unscramble the letters into a word and press Enter. Longer words score more. Esc pauses.</p>
+          <div class="scramble-actions">
+            <button class="scramble-button" type="button" data-shuffle>Shuffle</button>
+            <button class="scramble-button" type="button" data-hint>Hint</button>
+            <button class="scramble-button" type="button" data-pause disabled>Pause</button>
+            <button class="scramble-button primary" type="button" data-restart>Restart</button>
+            <button class="scramble-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="scramble-hud" aria-label="Game status">
+          <div class="scramble-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="scramble-stat">
+            <span>Best</span>
+            <strong data-best>0</strong>
+          </div>
+          <div class="scramble-stat">
+            <span>Streak</span>
+            <strong data-streak>0</strong>
+          </div>
+          <div class="scramble-stat">
+            <span>Solved</span>
+            <strong data-solved>0</strong>
+          </div>
+          <div class="scramble-stat">
+            <span>Time</span>
+            <strong data-time>60</strong>
+          </div>
+          <p class="scramble-status" data-status role="status" aria-live="polite">Ready</p>
+        </div>
+
+        <div class="scramble-stage">
+          <div class="scramble-word" data-word aria-label="Scrambled letters"></div>
+
+          <form class="scramble-form" data-form>
+            <label class="sr-only" for="scramble-input">Type the unscrambled word</label>
+            <input
+              class="scramble-input"
+              id="scramble-input"
+              data-input
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              spellcheck="false"
+              placeholder="Type the word…"
+            >
+            <button class="scramble-button primary" type="submit">Submit</button>
+          </form>
+
+          <div class="scramble-overlay" data-overlay>
+            <div class="scramble-dialog" role="dialog" aria-modal="true" aria-labelledby="scramble-overlay-title">
+              <p class="eyebrow" data-overlay-kicker>Word Scramble</p>
+              <h2 id="scramble-overlay-title" data-overlay-title>Ready?</h2>
+              <p data-overlay-text>You have 60 seconds to unscramble as many words as you can.</p>
+              <div class="overlay-actions">
+                <button class="scramble-button primary" type="button" data-overlay-start>Start</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

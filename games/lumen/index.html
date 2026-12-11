@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Lumen Lanes - GameItAll</title>
+    <meta
+      name="description"
+      content="Lumen Lanes is a browser rhythm-reflex game about catching falling pulses, building combos, and keeping the lanes in sync."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/lumen/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="lumen.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="lumen-core.js" defer></script>
+    <script src="lumen.js" defer></script>
+  </head>
+  <body class="game-page lumen-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="lumen-layout">
+      <section class="lumen-titlebar" aria-labelledby="lumen-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="lumen-title">Lumen Lanes</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="lumen-game" aria-label="Lumen Lanes game">
+        <div class="lumen-toolbar">
+          <div class="lumen-status-strip" aria-label="Run status">
+            <span data-state>Live</span>
+            <span data-status role="status" aria-live="polite">Lumen pulses are falling toward the rail.</span>
+          </div>
+          <div class="lumen-actions">
+            <button class="icon-button" type="button" data-pause title="Pause" aria-label="Pause game">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M8 5v14"></path>
+                <path d="M16 5v14"></path>
+              </svg>
+            </button>
+            <button class="icon-button" type="button" data-restart title="Restart" aria-label="Restart game">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M20 12a8 8 0 1 1-2.34-5.66"></path>
+                <path d="M20 4v6h-6"></path>
+              </svg>
+            </button>
+            <button class="lumen-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="lumen-hud" aria-label="Game status">
+          <div class="lumen-stat">
+            <span>Stage</span>
+            <strong data-stage>1</strong>
+          </div>
+          <div class="lumen-stat">
+            <span>Combo</span>
+            <strong data-combo>Combo 0</strong>
+          </div>
+          <div class="lumen-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="lumen-stat">
+            <span>Best</span>
+            <strong data-best>0</strong>
+          </div>
+          <div class="lumen-sync" aria-label="Lane sync">
+            <span>Sync</span>
+            <strong data-sync-label>100%</strong>
+            <i><b data-sync-meter></b></i>
+          </div>
+        </div>
+
+        <div class="lumen-stage">
+          <div class="lumen-playfield">
+            <canvas
+              class="lumen-canvas"
+              data-canvas
+              width="960"
+              height="620"
+              tabindex="0"
+              role="img"
+              aria-label="Lumen Lanes rhythm lanes"
+            ></canvas>
+            <div class="lumen-overlay" data-overlay hidden>
+              <div class="lumen-dialog" role="dialog" aria-modal="true" aria-labelledby="lumen-overlay-title">
+                <p class="eyebrow" data-overlay-kicker></p>
+                <h2 id="lumen-overlay-title" data-overlay-title></h2>
+                <p data-overlay-text></p>
+                <div class="overlay-actions">
+                  <button class="lumen-button" type="button" data-overlay-secondary>Resume</button>
+                  <button class="lumen-button primary" type="button" data-overlay-primary>Restart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="lumen-side" aria-label="Lane controls">
+            <section class="lumen-panel" aria-label="Hit lanes">
+              <div class="panel-heading">
+                <span>Lanes</span>
+                <strong data-clock>00:00</strong>
+              </div>
+              <div class="lane-pad" aria-label="Lane buttons">
+                <button type="button" data-lane="0" aria-label="Hit lane 1" title="Lane 1">1</button>
+                <button type="button" data-lane="1" aria-label="Hit lane 2" title="Lane 2">2</button>
+                <button type="button" data-lane="2" aria-label="Hit lane 3" title="Lane 3">3</button>
+                <button type="button" data-lane="3" aria-label="Hit lane 4" title="Lane 4">4</button>
+              </div>
+            </section>
+
+            <section class="lumen-panel" aria-label="Run summary">
+              <div class="panel-heading">
+                <span>Run</span>
+                <strong data-pending>20</strong>
+              </div>
+              <div class="lumen-scoreline">
+                <span>Hits</span>
+                <strong data-hits>0/20</strong>
+              </div>
+              <div class="lumen-scoreline">
+                <span>Breaks</span>
+                <strong data-misses>0</strong>
+              </div>
+            </section>
+
+            <section class="lumen-panel lumen-log-panel" aria-label="Lane log">
+              <div class="panel-heading">
+                <span>Lane log</span>
+                <strong>Live</strong>
+              </div>
+              <div class="lumen-log" data-log></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

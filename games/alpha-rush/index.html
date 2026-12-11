@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Alphabet Rush - GameItAll</title>
+    <meta
+      name="description"
+      content="Alphabet Rush is a browser typing game where you race through A to Z in order and chase your fastest time."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/alpha-rush/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="alpha-rush.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="alpha-rush.js" defer></script>
+  </head>
+  <body class="game-page alpha-rush-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="alpha-rush-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="alpha-rush-title">Alphabet Rush</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Alphabet Rush game">
+        <div class="g-toolbar">
+          <p class="g-hint">Type A to Z in order. The clock starts on your first key — wrong keys cost you time, not progress.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-reset>Restart</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Time</span>
+            <strong data-time>0.00s</strong>
+          </div>
+          <div class="g-stat">
+            <span>Next letter</span>
+            <strong data-letter>A</strong>
+          </div>
+          <div class="g-stat">
+            <span>Errors</span>
+            <strong data-errors>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best time</span>
+            <strong data-best>—</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="alpha-rush-wrap">
+            <div class="alpha-rush-tile" data-current aria-live="off">A</div>
+            <div class="alpha-rush-strip" data-strip aria-label="Alphabet progress"></div>
+            <p class="alpha-rush-note">Use your keyboard, or tap the letters in order on touch screens.</p>
+          </div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="alpha-rush-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="alpha-rush-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Start</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

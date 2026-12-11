@@ -1,0 +1,11 @@
+# Local agent/tooling config — contains private API keys, never publish
+opencode.json
+.opencode/
+
+# OS / editor noise
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Invalid-git backups created by upload scripts
+.git.invalid.*/

@@ -1,0 +1,43 @@
+.meteor-board {
+  display: block;
+  width: min(480px, 100%);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #070b18;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.meteor-sub {
+  font-size: 0.5em;
+  font-weight: 500;
+  color: var(--muted);
+  vertical-align: middle;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.meteor-diff-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+.meteor-diff-row[hidden] {
+  display: none;
+}
+
+.meteor-touch-actions {
+  display: none;
+  gap: 10px;
+  justify-content: center;
+}
+
+@media (pointer: coarse), (max-width: 720px) {
+  .meteor-touch-actions {
+    display: flex;
+  }
+}

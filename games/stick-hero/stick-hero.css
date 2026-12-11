@@ -1,0 +1,11 @@
+.stick-hero-canvas {
+  width: min(560px, 100%);
+  height: auto;
+  aspect-ratio: 560 / 400;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas-night);
+  box-shadow: var(--shadow-md);
+  touch-action: none;
+  cursor: pointer;
+}

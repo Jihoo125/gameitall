@@ -1,0 +1,362 @@
+.aurora-page {
+  --aurora-night: #111827;
+  --aurora-night-2: #172033;
+  --aurora-line: rgba(255, 255, 255, 0.16);
+  --aurora-seed: #3ecf8e;
+  --aurora-sky: #38bdf8;
+  --aurora-rose: #fb7185;
+  --aurora-gold: #f8c14a;
+}
+
+.aurora-layout {
+  display: grid;
+  gap: 24px;
+  padding: 32px 0 80px;
+}
+
+.aurora-titlebar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.aurora-titlebar h1 {
+  font-size: 48px;
+}
+
+.aurora-game {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+  box-shadow: var(--shadow-md);
+}
+
+.aurora-toolbar,
+.aurora-hud {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px;
+  border-bottom: 1px solid var(--line);
+}
+
+.aurora-toolbar {
+  background: var(--canvas);
+}
+
+.aurora-actions,
+.aurora-orbits,
+.overlay-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.orbit-dot {
+  display: block;
+  width: 42px;
+  height: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  background: var(--canvas-soft);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.orbit-dot.is-active {
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.aurora-button {
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0 13px;
+  color: var(--text);
+  background: var(--canvas);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background 160ms ease;
+}
+
+.aurora-button:hover,
+.aurora-button:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--hairline-strong);
+  background: var(--canvas-soft);
+}
+
+.aurora-button.primary {
+  color: var(--ink);
+  border-color: var(--primary);
+  background: var(--primary);
+}
+
+.aurora-hud {
+  flex-wrap: wrap;
+  background: var(--canvas-soft);
+}
+
+.aurora-stat {
+  display: grid;
+  gap: 2px;
+  min-width: 108px;
+}
+
+.aurora-stat span,
+.panel-heading span {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+.aurora-stat strong,
+.panel-heading strong {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.aurora-status {
+  flex: 1 1 220px;
+  min-height: 24px;
+  margin: 0;
+  color: var(--muted);
+  font-weight: 500;
+  text-align: right;
+}
+
+.aurora-status.is-good {
+  color: var(--primary-deep);
+}
+
+.aurora-status.is-alert {
+  color: #dc2626;
+}
+
+.aurora-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.28fr);
+  gap: 16px;
+  padding: 16px;
+  background: var(--canvas-soft);
+}
+
+.aurora-playfield {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--aurora-night);
+  box-shadow: var(--shadow-sm);
+}
+
+.aurora-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  min-height: 430px;
+  background: var(--aurora-night);
+}
+
+.aurora-side {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.aurora-panel {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+  box-shadow: var(--shadow-sm);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px;
+  border-bottom: 1px solid var(--hairline-cool);
+}
+
+.aurora-meter {
+  height: 12px;
+  margin: 18px 12px 20px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--hairline-cool);
+}
+
+.aurora-meter span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--primary);
+  transition: width 180ms ease;
+}
+
+.aurora-log-panel {
+  color: var(--canvas);
+  background: var(--canvas-night);
+}
+
+.aurora-log-panel .panel-heading {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.aurora-log-panel .panel-heading span,
+.aurora-log-panel .panel-heading strong {
+  color: var(--canvas);
+}
+
+.aurora-log {
+  display: grid;
+  gap: 7px;
+  min-height: 176px;
+  padding: 13px;
+  color: rgba(255, 255, 255, 0.78);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.aurora-log-line {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+
+.aurora-log-line span {
+  flex: 0 0 auto;
+  color: var(--primary-soft);
+}
+
+.aurora-log-line code {
+  min-width: 0;
+  overflow: hidden;
+  color: inherit;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aurora-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: rgba(17, 24, 39, 0.62);
+  backdrop-filter: blur(8px);
+}
+
+.aurora-overlay[hidden] {
+  display: none;
+}
+
+.aurora-dialog {
+  width: min(430px, 100%);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 3vw, 26px);
+  background: var(--canvas);
+  box-shadow: 0 22px 44px rgba(16, 19, 26, 0.26);
+}
+
+.aurora-dialog h2 {
+  font-size: 32px;
+}
+
+.aurora-dialog p:not(.eyebrow) {
+  color: var(--muted);
+}
+
+.overlay-actions {
+  margin-top: 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+  padding: 0;
+}
+
+@media (max-width: 920px) {
+  .aurora-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .aurora-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .aurora-canvas {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .aurora-titlebar,
+  .aurora-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .aurora-hud {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .aurora-titlebar h1 {
+    font-size: 34px;
+  }
+
+  .aurora-stat {
+    min-width: 0;
+  }
+
+  .aurora-status {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .aurora-side {
+    grid-template-columns: 1fr;
+  }
+
+  .aurora-actions {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .aurora-stage {
+    padding: 12px;
+  }
+
+  .aurora-titlebar h1 {
+    font-size: 30px;
+  }
+}

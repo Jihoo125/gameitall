@@ -1,0 +1,222 @@
+/* Boxcar — game-specific styles. Shared shell (.g-*) lives in assets/styles.css. */
+
+/* ---------- board ---------- */
+
+.boxcar-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows, 7), minmax(0, 1fr));
+  width: min(100%, 520px);
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  box-shadow: var(--shadow-md);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.boxcar-cell {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--hairline-cool);
+  background: var(--canvas);
+}
+
+.boxcar-cell.is-wall {
+  border-color: var(--canvas-night);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 42%),
+    var(--canvas-night);
+}
+
+.boxcar-cell.is-goal {
+  background: rgba(62, 207, 142, 0.08);
+}
+
+.boxcar-cell.is-goal::after {
+  content: "";
+  position: absolute;
+  inset: 24%;
+  border: 2px dashed var(--primary);
+  border-radius: 999px;
+  opacity: 0.9;
+}
+
+/* ---------- pieces (player + crates) ---------- */
+
+.boxcar-piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  pointer-events: none;
+  transition: transform 110ms ease;
+  will-change: transform;
+}
+
+.boxcar-player {
+  z-index: 3;
+}
+
+.boxcar-player::before {
+  content: "";
+  position: absolute;
+  inset: 15%;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle at 36% 40%, #ffffff 0 11%, transparent 12%),
+    radial-gradient(circle at 64% 40%, #ffffff 0 11%, transparent 12%),
+    var(--ink);
+  box-shadow:
+    inset 0 -3px 0 rgba(0, 0, 0, 0.35),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.boxcar-player.is-bump::before {
+  animation: boxcar-bump 160ms ease;
+}
+
+@keyframes boxcar-bump {
+  0%, 100% { transform: scale(1); }
+  40% { transform: scale(0.86); }
+}
+
+.boxcar-crate::before {
+  content: "";
+  position: absolute;
+  inset: 9%;
+  border: 1px solid #8a5a24;
+  border-radius: 5px;
+  background:
+    linear-gradient(45deg, transparent 43%, rgba(90, 55, 15, 0.32) 43% 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, rgba(90, 55, 15, 0.32) 43% 57%, transparent 57%),
+    linear-gradient(135deg, #dda45e, #b97a35);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.18),
+    0 2px 5px rgba(0, 0, 0, 0.18);
+}
+
+.boxcar-crate.is-on-goal::before {
+  border-color: var(--primary-deep);
+  background:
+    linear-gradient(45deg, transparent 43%, rgba(16, 94, 60, 0.28) 43% 57%, transparent 57%),
+    linear-gradient(-45deg, transparent 43%, rgba(16, 94, 60, 0.28) 43% 57%, transparent 57%),
+    linear-gradient(135deg, #4ade80, #24b47e);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.16),
+    0 0 10px rgba(62, 207, 142, 0.5);
+}
+
+.boxcar-crate.is-on-goal::after {
+  content: "\2713";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-size: clamp(10px, 2.4vw, 16px);
+  font-weight: 700;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- controls row + d-pad ---------- */
+
+.boxcar-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 16px 20px 0;
+  background: var(--canvas-soft);
+}
+
+.boxcar-dpad {
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  grid-template-rows: repeat(3, 52px);
+  gap: 6px;
+  justify-content: center;
+  padding: 14px 20px 20px;
+  background: var(--canvas-soft);
+}
+
+.boxcar-dpad-btn {
+  min-height: 52px;
+  padding: 0;
+  font-size: 16px;
+  touch-action: none;
+}
+
+.boxcar-dpad-center {
+  border: 1px dashed var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+}
+
+/* ---------- level strip ---------- */
+
+.boxcar-levels {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--line);
+}
+
+.boxcar-level {
+  aspect-ratio: 1;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.boxcar-level:hover:not(:disabled),
+.boxcar-level:focus-visible {
+  border-color: var(--hairline-strong);
+}
+
+.boxcar-level.is-active {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--ink);
+}
+
+.boxcar-level.is-cleared:not(.is-active) {
+  border-color: rgba(62, 207, 142, 0.5);
+  color: var(--primary-deep);
+}
+
+.boxcar-level.is-locked {
+  background: var(--canvas-soft);
+  color: var(--ink-faint);
+}
+
+.boxcar-level:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 620px) {
+  .boxcar-levels {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .boxcar-controls .g-button {
+    flex: 1;
+    min-width: 0;
+  }
+}

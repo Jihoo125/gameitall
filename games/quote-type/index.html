@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quote Typer - GameItAll</title>
+    <meta
+      name="description"
+      content="Quote Typer is a browser typing game where you type famous quotes character by character and race your best WPM."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/quote-type/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="quote-type.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="quote-type.js" defer></script>
+  </head>
+  <body class="game-page quote-type-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="quote-type-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="quote-type-title">Quote Typer</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Quote Typer game">
+        <div class="g-toolbar">
+          <p class="g-hint">Type the quote exactly. Fix mistakes with Backspace — the author is revealed when you finish.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-reset>New quote</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Time</span>
+            <strong data-time>0.0s</strong>
+          </div>
+          <div class="g-stat">
+            <span>WPM</span>
+            <strong data-wpm>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Accuracy</span>
+            <strong data-accuracy>100%</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best WPM</span>
+            <strong data-best>—</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="quote-type-wrap">
+            <p class="quote-type-text" data-text aria-label="Quote to type"></p>
+            <div class="quote-type-progress" aria-hidden="true">
+              <div class="quote-type-progress-fill" data-progress></div>
+            </div>
+            <p class="quote-type-author" data-author>Finish the quote to reveal its author.</p>
+            <input
+              class="quote-type-input"
+              data-input
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              aria-label="Type the quote here"
+              disabled
+            >
+          </div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="quote-type-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="quote-type-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Next quote</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

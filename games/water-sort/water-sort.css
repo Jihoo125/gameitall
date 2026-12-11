@@ -1,0 +1,100 @@
+.water-sort-board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px 14px;
+  justify-content: center;
+  align-items: flex-end;
+  width: min(560px, 100%);
+  padding: 16px 10px 10px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+  box-shadow: var(--shadow-sm);
+}
+
+.water-sort-tube {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  gap: 3px;
+  width: 52px;
+  height: 158px;
+  padding: 4px;
+  border: 2px solid var(--hairline-strong);
+  border-radius: 8px 8px 26px 26px;
+  background: linear-gradient(180deg, rgba(250, 250, 250, 0.6), rgba(241, 245, 249, 0.9));
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.water-sort-tube:hover,
+.water-sort-tube:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-md);
+}
+
+.water-sort-tube:focus-visible {
+  outline: none;
+  border-color: var(--primary-deep);
+}
+
+.water-sort-tube.is-selected {
+  border-color: var(--primary-deep);
+  box-shadow: 0 0 0 3px rgba(62, 207, 142, 0.35), var(--shadow-md);
+}
+
+.water-sort-tube.is-complete {
+  border-color: rgba(62, 207, 142, 0.65);
+}
+
+.water-sort-tube.is-complete::after {
+  content: "✓";
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--primary-deep);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.water-sort-tube.is-error {
+  animation: water-sort-shake 300ms ease;
+  border-color: #dc2626;
+}
+
+.water-sort-segment {
+  flex: 0 0 auto;
+  height: 33px;
+  border-radius: 5px;
+  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.12), inset 0 2px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 160ms ease;
+}
+
+.water-sort-segment.is-lifted {
+  transform: translateY(-9px);
+}
+
+@keyframes water-sort-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-3px); }
+}
+
+@media (max-width: 480px) {
+  .water-sort-tube {
+    width: 44px;
+    height: 140px;
+  }
+
+  .water-sort-segment {
+    height: 28px;
+  }
+}

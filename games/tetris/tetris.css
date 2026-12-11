@@ -1,0 +1,44 @@
+.tetris-canvas {
+  width: min(480px, 100%);
+  height: auto;
+  aspect-ratio: 480 / 560;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas-night);
+  box-shadow: var(--shadow-md);
+  touch-action: none;
+}
+
+.tetris-touch {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.tetris-key {
+  min-width: 64px;
+  min-height: 48px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.tetris-key:active {
+  background: var(--primary);
+  border-color: var(--primary-deep);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tetris-touch {
+    display: none;
+  }
+}

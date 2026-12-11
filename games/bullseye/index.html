@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bullseye - GameItAll</title>
+    <meta
+      name="description"
+      content="Bullseye is a browser reflex game where you stop a sweeping marker dead center on the target, ten shots, rising speed."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/bullseye/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="bullseye.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="bullseye.js" defer></script>
+  </head>
+  <body class="game-page bullseye-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="bullseye-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="bullseye-title">Bullseye</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Bullseye game">
+        <div class="g-toolbar">
+          <p class="g-hint">Press Space or tap Stop when the marker crosses the center. Ten shots, each one faster.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-restart>Restart</button>
+            <button class="g-button" type="button" data-mute aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Shot</span>
+            <strong data-shot>0/10</strong>
+          </div>
+          <div class="g-stat">
+            <span>Total</span>
+            <strong data-total>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best</span>
+            <strong data-best>0</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="bull-wrap">
+            <div class="bull-track" data-track aria-label="Bullseye target track"><i class="bull-zone z1"></i><i class="bull-zone z2"></i><i class="bull-zone z3"></i><i class="bull-center"></i><i class="bull-marker" data-marker></i></div>
+            <button class="g-button primary bull-stop" type="button" data-stop>Stop</button>
+          </div>
+          <div class="g-overlay" data-overlay>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="bullseye-overlay-title">
+              <p class="eyebrow" data-overlay-kicker>Bullseye</p>
+              <h2 id="bullseye-overlay-title" data-overlay-title>Ten shots</h2>
+              <p data-overlay-text>A marker sweeps across the target. Stop it as close to the center line as you can. Bullseye scores 100, and every shot moves faster.</p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Start</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

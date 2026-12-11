@@ -1,0 +1,16 @@
+.maze-canvas {
+  width: min(520px, 100%);
+  height: auto;
+  aspect-ratio: 1;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+  box-shadow: var(--shadow-md);
+  touch-action: none;
+  cursor: pointer;
+}
+
+.maze-canvas:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

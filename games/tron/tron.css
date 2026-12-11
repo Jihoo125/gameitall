@@ -1,0 +1,11 @@
+.tron-canvas {
+  width: min(600px, 100%);
+  height: auto;
+  aspect-ratio: 600 / 400;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas-night);
+  box-shadow: var(--shadow-md);
+  touch-action: none;
+  cursor: crosshair;
+}

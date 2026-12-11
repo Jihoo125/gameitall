@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TriPeaks Solitaire - GameItAll</title>
+    <meta
+      name="description"
+      content="TriPeaks Solitaire is a browser logic game: clear three peaks by playing cards one rank above or below the waste."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/tri-peaks/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="tri-peaks.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="tri-peaks.js" defer></script>
+  </head>
+  <body class="game-page tri-peaks-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="tri-peaks-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="tri-peaks-title">TriPeaks Solitaire</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="TriPeaks Solitaire game">
+        <div class="g-toolbar">
+          <p class="g-hint">Play uncovered cards one rank higher or lower than the waste (A wraps to K). Draw when stuck.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-reset>New deal</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Streak</span>
+            <strong data-streak>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Cards left</span>
+            <strong data-remaining>28</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best score</span>
+            <strong data-best>—</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="tp-board" data-board aria-label="TriPeaks pyramid"></div>
+          <div class="tp-piles">
+            <div class="tp-stock-slot">
+              <button class="tp-stock" type="button" data-stock aria-label="Draw from stock">
+                <span class="tp-stock-count" data-stock-count>23</span>
+              </button>
+              <span class="tp-pile-label">Stock</span>
+            </div>
+            <div class="tp-waste-slot">
+              <div class="tp-waste" data-waste aria-label="Waste pile top card"></div>
+              <span class="tp-pile-label">Waste</span>
+            </div>
+          </div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="tri-peaks-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="tri-peaks-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Deal again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bus Traffic Fever! - GameItAll</title>
+    <meta
+      name="description"
+      content="Bus Traffic Fever! is a browser puzzle game about clearing a bus parking jam, sorting colors, and boarding passengers in the right order."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/traffic/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="traffic.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="traffic.js" defer></script>
+  </head>
+  <body class="game-page traffic-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="traffic-layout">
+      <section class="traffic-titlebar" aria-labelledby="traffic-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="traffic-title">Bus Traffic Fever!</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="traffic-game" aria-label="Bus Traffic Fever game">
+        <div class="traffic-toolbar">
+          <div class="level-tabs" data-level-tabs aria-label="Levels"></div>
+          <div class="traffic-actions">
+            <button class="icon-button" type="button" data-undo title="Undo" aria-label="Undo last move">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 14 4 9l5-5"></path>
+                <path d="M4 9h10a6 6 0 1 1 0 12h-2"></path>
+              </svg>
+            </button>
+            <button class="icon-button" type="button" data-restart title="Restart" aria-label="Restart level">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M20 12a8 8 0 1 1-2.34-5.66"></path>
+                <path d="M20 4v6h-6"></path>
+              </svg>
+            </button>
+            <button class="traffic-button" type="button" data-mute aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <div class="traffic-hud" aria-label="Game status">
+          <div class="traffic-stat">
+            <span>Level</span>
+            <strong data-level-name></strong>
+          </div>
+          <div class="traffic-stat">
+            <span>Moves</span>
+            <strong data-moves>0</strong>
+          </div>
+          <div class="traffic-stat">
+            <span>Boarded</span>
+            <strong data-boarded>0/0</strong>
+          </div>
+          <p class="traffic-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="traffic-stage">
+          <aside class="traffic-side" aria-label="Passenger and bay panels">
+            <section class="traffic-panel" aria-label="Passenger queue">
+              <div class="panel-heading">
+                <span>Queue</span>
+                <strong data-front-color></strong>
+              </div>
+              <div class="passenger-queue" data-passenger-queue></div>
+            </section>
+
+            <section class="traffic-panel" aria-label="Waiting bays">
+              <div class="panel-heading">
+                <span>Bay</span>
+                <strong data-bay-count></strong>
+              </div>
+              <div class="bay-row" data-bays></div>
+            </section>
+          </aside>
+
+          <div class="board-area">
+            <div class="traffic-grid" data-board aria-label="Parking grid"></div>
+            <div class="traffic-overlay" data-overlay hidden>
+              <div class="traffic-dialog" role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+                <p class="eyebrow" data-overlay-kicker></p>
+                <h2 id="overlay-title" data-overlay-title></h2>
+                <p data-overlay-text></p>
+                <div class="overlay-actions">
+                  <button class="traffic-button" type="button" data-overlay-restart>Restart</button>
+                  <button class="traffic-button primary" type="button" data-overlay-next>Next</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

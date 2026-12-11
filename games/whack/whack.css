@@ -1,0 +1,76 @@
+.whack-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  width: min(400px, 100%);
+  padding: 18px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, #14231a, #1d3325);
+  border: 1px solid #10201668;
+}
+
+.whack-board.is-shake {
+  animation: whack-shake 320ms ease;
+}
+
+@keyframes whack-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-3px); }
+}
+
+.whack-hole {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid #0d1a12;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 60%, #0a140d, #12241a 70%);
+  box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+  touch-action: manipulation;
+}
+
+.whack-critter {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: clamp(30px, 9vw, 46px);
+  line-height: 1;
+  transform: translateY(110%);
+  transition: transform 130ms ease-out;
+  pointer-events: none;
+}
+
+.whack-hole.is-up .whack-critter {
+  transform: translateY(0);
+}
+
+.whack-hole.is-star .whack-critter {
+  color: #ffe17a;
+  text-shadow: 0 0 14px rgba(255, 225, 122, 0.6);
+}
+
+.whack-hole.is-gold .whack-critter {
+  color: #3ecf8e;
+  text-shadow: 0 0 16px rgba(62, 207, 142, 0.8);
+}
+
+.whack-hole.is-bomb .whack-critter {
+  color: #f87171;
+  text-shadow: 0 0 14px rgba(248, 113, 113, 0.6);
+}
+
+.whack-hole.is-hit .whack-critter {
+  transform: translateY(0) scale(0.4);
+  opacity: 0.2;
+  transition: transform 120ms ease-in, opacity 120ms ease-in;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .whack-board.is-shake { animation: none; }
+  .whack-critter { transition: none; }
+}

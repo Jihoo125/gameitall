@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maze Munch - GameItAll</title>
+    <meta
+      name="description"
+      content="Maze Munch is a browser arcade game where you munch every dot in a maze while dodging four clever ghosts."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/pacman/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="pacman.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="pacman.js" defer></script>
+  </head>
+  <body class="game-page pacman-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="pacman-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="pacman-title">Maze Munch</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Maze Munch game">
+        <div class="g-toolbar">
+          <p class="g-hint">Move with arrows / WASD or swipe. Eat all dots, grab power pellets to turn the tables on ghosts.</p>
+          <div class="g-actions">
+            <button class="g-button" type="button" data-pause aria-label="Pause game" disabled>&#9208;</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+            <button class="g-button primary" type="button" data-reset>Restart</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Lives</span>
+            <strong data-lives>3</strong>
+          </div>
+          <div class="g-stat">
+            <span>Level</span>
+            <strong data-level>1</strong>
+          </div>
+          <div class="g-stat">
+            <span>Dots left</span>
+            <strong data-dots>0</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <canvas class="pacman-canvas" data-canvas width="456" height="504" aria-label="Maze with dots and ghosts"></canvas>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="pacman-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="pacman-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Play</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

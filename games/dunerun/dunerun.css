@@ -1,0 +1,14 @@
+.dune-board {
+  display: block;
+  width: min(640px, 100%);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #fde9c8;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.dune-jump {
+  min-width: 160px;
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Missile Command - GameItAll</title>
+    <meta
+      name="description"
+      content="Missile Command is a browser arcade game where you launch interceptors to blast incoming missiles before your six cities fall."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/missile/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="missile.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="missile.js" defer></script>
+  </head>
+  <body class="game-page missile-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="missile-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="missile-title">Missile Command</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Missile Command game">
+        <div class="g-toolbar">
+          <p class="g-hint">Click or tap the sky to launch an interceptor. Blasts destroy missiles in range — ammo is limited per wave.</p>
+          <div class="g-actions">
+            <button class="g-button" type="button" data-pause aria-label="Pause game" disabled>&#9208;</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+            <button class="g-button primary" type="button" data-reset>Restart</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Wave</span>
+            <strong data-wave>1</strong>
+          </div>
+          <div class="g-stat">
+            <span>Cities</span>
+            <strong data-cities>6</strong>
+          </div>
+          <div class="g-stat">
+            <span>Ammo</span>
+            <strong data-ammo>12</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <canvas class="missile-canvas" data-canvas width="640" height="480" aria-label="Missile defense sky"></canvas>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="missile-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="missile-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Play</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

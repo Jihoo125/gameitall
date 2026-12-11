@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Video Poker - GameItAll</title>
+    <meta
+      name="description"
+      content="Video Poker is a browser logic game of Jacks or Better: hold your best cards, draw, and chase the royal flush."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/video-poker/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="video-poker.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="video-poker.js" defer></script>
+  </head>
+  <body class="game-page video-poker-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="video-poker-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="video-poker-title">Video Poker</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Video Poker game">
+        <div class="g-toolbar">
+          <p class="g-hint">Jacks or Better. Deal, click cards to hold (keys 1–5), then draw — D deals or draws.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-deal>Deal</button>
+            <button class="g-button" type="button" data-reset>Restart bankroll</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Credits</span>
+            <strong data-credits>100</strong>
+          </div>
+          <div class="g-stat">
+            <span>Bet</span>
+            <strong data-bet-display>5</strong>
+          </div>
+          <div class="g-stat">
+            <span>Last win</span>
+            <strong data-last-win>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Hands</span>
+            <strong data-hands>0</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="vp-machine">
+            <table class="vp-paytable" aria-label="Paytable, payout multipliers per bet">
+              <thead>
+                <tr><th scope="col">Hand</th><th scope="col">Pays</th></tr>
+              </thead>
+              <tbody>
+                <tr data-pay="royal"><td>Royal Flush</td><td>250×</td></tr>
+                <tr data-pay="straight-flush"><td>Straight Flush</td><td>50×</td></tr>
+                <tr data-pay="four"><td>Four of a Kind</td><td>25×</td></tr>
+                <tr data-pay="full-house"><td>Full House</td><td>9×</td></tr>
+                <tr data-pay="flush"><td>Flush</td><td>6×</td></tr>
+                <tr data-pay="straight"><td>Straight</td><td>4×</td></tr>
+                <tr data-pay="three"><td>Three of a Kind</td><td>3×</td></tr>
+                <tr data-pay="two-pair"><td>Two Pair</td><td>2×</td></tr>
+                <tr data-pay="jacks"><td>Jacks or Better</td><td>1×</td></tr>
+              </tbody>
+            </table>
+
+            <div class="vp-hand" data-hand aria-label="Your five cards"></div>
+
+            <div class="vp-controls">
+              <div class="vp-bets" role="group" aria-label="Bet amount">
+                <span class="vp-bets-label">Bet</span>
+                <button class="vp-bet" type="button" data-bet="1" aria-label="Bet 1 credit">1</button>
+                <button class="vp-bet" type="button" data-bet="2" aria-label="Bet 2 credits">2</button>
+                <button class="vp-bet" type="button" data-bet="3" aria-label="Bet 3 credits">3</button>
+                <button class="vp-bet" type="button" data-bet="4" aria-label="Bet 4 credits">4</button>
+                <button class="vp-bet is-active" type="button" data-bet="5" aria-label="Bet 5 credits">5</button>
+              </div>
+              <button class="vp-draw g-button primary" type="button" data-draw disabled>Draw</button>
+            </div>
+          </div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="video-poker-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="video-poker-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Play again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

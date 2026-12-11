@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#141d14">
+  <title>Verdant Foundry — Factory Automation Game | GameItAll</title>
+  <meta name="description" content="Build a green factory in the wilderness: mine ore, chop forests with woodcutters, route conveyor belts, smelt steel, grow biomass, and research eco-technology in this free browser automation game.">
+  <link rel="canonical" href="https://gameitall.pe.kr/games/verdant-foundry/">
+  <link rel="stylesheet" href="foundry.css">
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <div class="brand-block">
+        <a class="back" href="../" title="Back to games">‹</a>
+        <span class="logo" aria-hidden="true">❧</span>
+        <h1>Verdant <em>Foundry</em></h1>
+      </div>
+      <div id="clock" title="Day cycle — solar panels sleep at night">
+        <span id="day-icon">☀</span>
+        <span id="day-text">Day 1 · 06:00</span>
+      </div>
+      <div id="power-meter" title="Power grid: generation vs demand">
+        <span class="pm-label">⚡</span>
+        <div class="pm-track"><i id="power-bar"></i></div>
+        <span id="power-text">0 / 0 kW</span>
+      </div>
+      <div id="research-chip" title="Current research">
+        <span id="research-name">No research</span>
+        <div class="pm-track"><i id="research-bar"></i></div>
+      </div>
+      <div class="top-controls">
+        <button id="btn-pause" title="Pause (Space)">⏸</button>
+        <button class="speed-btn is-active" data-speed="1" title="Normal speed">1×</button>
+        <button class="speed-btn" data-speed="2" title="Double speed">2×</button>
+        <button class="speed-btn" data-speed="4" title="Quadruple speed">4×</button>
+        <span class="sep"></span>
+        <button id="btn-stats" title="Production statistics (P)">📊</button>
+        <button id="btn-research" title="Research tree (T)">🧪</button>
+        <button id="btn-help" title="How to play (H)">?</button>
+        <span class="sep"></span>
+        <button id="btn-save" title="Save game">Save</button>
+        <button id="btn-load" title="Load saved game">Load</button>
+        <button id="btn-new" title="Generate a new world">New</button>
+        <span class="sep"></span>
+        <button id="btn-mute" title="Toggle sound effects" aria-pressed="false">Mute</button>
+      </div>
+    </header>
+
+    <div id="stage">
+      <canvas id="world" tabindex="0" aria-label="Factory world. Select a building below, then click tiles to place. WASD or drag to move the camera, scroll to zoom, R to rotate."></canvas>
+      <div id="hint-bar"></div>
+      <div id="toast" role="status" aria-live="polite"></div>
+
+      <aside id="inspector" hidden>
+        <div class="panel-head"><h2 id="insp-title">Machine</h2><button id="insp-close" aria-label="Close">×</button></div>
+        <div id="insp-body"></div>
+      </aside>
+
+      <aside id="side-panel" hidden>
+        <div class="panel-head"><h2 id="side-title">Panel</h2><button id="side-close" aria-label="Close">×</button></div>
+        <div id="side-body"></div>
+      </aside>
+
+      <div id="minimap-wrap" title="Minimap — click to jump">
+        <canvas id="minimap" width="150" height="150"></canvas>
+      </div>
+
+      <div id="victory" hidden>
+        <div class="victory-card">
+          <span class="v-mark">❧</span>
+          <h2>The Verdant Core blooms</h2>
+          <p>Industry and wilderness, woven into one self-sustaining machine. Your foundry is complete — but the factory can always grow.</p>
+          <button id="victory-continue">Keep building</button>
+        </div>
+      </div>
+    </div>
+
+    <footer id="bottombar">
+      <div id="inventory" aria-label="Resource inventory"></div>
+      <div id="toolbar-wrap">
+        <div id="toolbar" role="toolbar" aria-label="Build toolbar"></div>
+        <div id="tool-info">
+          <span id="tool-name">Select</span>
+          <span id="tool-cost"></span>
+          <span class="tool-keys"><kbd>R</kbd> rotate · <kbd>X</kbd> remove · <kbd>Esc</kbd> cancel · <kbd>Q</kbd> pipette</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+    <div class="help-card">
+      <button id="help-close" aria-label="Close help">×</button>
+      <p class="eyebrow">FIELD MANUAL</p>
+      <h2 id="help-title">Grow a factory from the wilderness</h2>
+      <ol>
+        <li><b>Gather by hand.</b> With no tool selected, click trees (wood), rocks (stone) and ore deposits to collect starting resources.</li>
+        <li><b>Mine.</b> Place a <b>drill</b> on an ore patch. It outputs to the tile its chute faces — press <kbd>R</kbd> to rotate before placing.</li>
+        <li><b>Harvest.</b> A <b>woodcutter</b> automatically chops mature trees within 3 tiles — felled forest regrows as saplings, so wood is renewable. A <b>quarry</b> breaks surface rocks within 2 tiles for stone.</li>
+        <li><b>Transport.</b> Lay <b>conveyor belts</b> from the drill. Belts feed machines directly, or use <b>inserters</b> to grab from belts/chests and drop into machines.</li>
+        <li><b>Smelt.</b> A <b>furnace</b> turns ore into plates. It burns coal, wood or biomass — feed fuel by belt or inserter too.</li>
+        <li><b>Power up.</b> Drills, inserters and assemblers need electricity. <b>Solar panels</b> work by day, <b>wind turbines</b> always. Watch the ⚡ meter.</li>
+        <li><b>Go green.</b> A <b>pump</b> on water plus a <b>bio-processor</b> turns wood + water into biomass — renewable fuel and science feedstock.</li>
+        <li><b>Research.</b> Assemblers craft science packs; <b>labs</b> consume them to unlock steel, electronics, underground belts and more. Finish the <b>Verdant Core</b> to win.</li>
+      </ol>
+      <p class="help-keys">Camera: <kbd>WASD</kbd>/arrows or middle/right-drag · Zoom: wheel or pinch · Pause: <kbd>Space</kbd> · Panels: <kbd>T</kbd> research, <kbd>P</kbd> stats · Click any machine to inspect it. Touch: drag to pan, pinch to zoom, tap to gather/build.</p>
+      <button id="help-start">Start building</button>
+    </div>
+  </div>
+
+  <script src="../../assets/sfx.js"></script>
+  <script src="data.js"></script>
+  <script src="world.js"></script>
+  <script src="sim.js"></script>
+  <script src="render.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

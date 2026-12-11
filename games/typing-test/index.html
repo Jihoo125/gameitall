@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Typing Speed - GameItAll</title>
+    <meta
+      name="description"
+      content="Typing Speed is a browser typing test that measures your words per minute and accuracy over a timed word stream."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/typing-test/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="typing-test.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="typing-test.js" defer></script>
+  </head>
+  <body class="game-page typing-test-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="typing-test-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="typing-test-title">Typing Speed</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Typing Speed game">
+        <div class="g-toolbar">
+          <p class="g-hint">Type the highlighted word, then press Space to move on. The clock starts on your first keystroke.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-reset>New words</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Time left</span>
+            <strong data-time>60s</strong>
+          </div>
+          <div class="g-stat">
+            <span>WPM</span>
+            <strong data-wpm>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Accuracy</span>
+            <strong data-accuracy>100%</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best WPM</span>
+            <strong data-best>—</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="typing-test-wrap">
+            <div class="typing-test-durations" role="group" aria-label="Test duration">
+              <button class="typing-test-duration" type="button" data-duration="30">30s</button>
+              <button class="typing-test-duration is-active" type="button" data-duration="60">60s</button>
+              <button class="typing-test-duration" type="button" data-duration="120">120s</button>
+            </div>
+            <div class="typing-test-words" data-words aria-label="Words to type"></div>
+            <input
+              class="typing-test-input"
+              data-input
+              type="text"
+              autocomplete="off"
+              autocapitalize="off"
+              autocorrect="off"
+              spellcheck="false"
+              aria-label="Type the highlighted word here"
+              disabled
+            >
+            <p class="typing-test-note">Click the words if your cursor gets lost — keep typing, Space skips ahead.</p>
+          </div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="typing-test-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="typing-test-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Start typing</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

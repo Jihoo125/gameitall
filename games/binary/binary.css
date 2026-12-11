@@ -1,0 +1,62 @@
+.binary-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  width: min(440px, 100%);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 10px;
+  background: var(--canvas);
+  box-shadow: var(--shadow-sm);
+}
+
+.binary-cell {
+  aspect-ratio: 1;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #ffffff, #f1f5f9);
+  color: var(--ink);
+  font-size: clamp(15px, 3.6vw, 21px);
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    border-color 120ms ease,
+    background 120ms ease,
+    box-shadow 120ms ease;
+}
+
+.binary-cell:hover,
+.binary-cell:focus-visible {
+  border-color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.binary-cell.is-given {
+  background: var(--canvas-soft);
+  border-color: var(--hairline);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: default;
+}
+
+.binary-cell.is-empty {
+  color: var(--muted);
+}
+
+.binary-cell.is-selected {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+
+.binary-cell.is-bad {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.1);
+  color: #b91c1c;
+}
+
+.binary-cell.is-solved {
+  border-color: rgba(62, 207, 142, 0.6);
+  background: linear-gradient(180deg, rgba(62, 207, 142, 0.16), rgba(62, 207, 142, 0.08));
+  color: var(--primary-deep);
+}

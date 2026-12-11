@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Number 2048 - GameItAll</title>
+    <meta
+      name="description"
+      content="Number 2048 is a browser logic game about sliding tiles to merge matching numbers and reach the 2048 tile."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/2048/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="2048.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="2048.js" defer></script>
+  </head>
+  <body class="game-page g2048-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g2048-layout">
+      <section class="g2048-titlebar" aria-labelledby="g2048-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="g2048-title">Number 2048</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g2048-game" aria-label="Number 2048 game">
+        <div class="g2048-toolbar">
+          <p class="g2048-hint">Slide with arrow keys / WASD or swipe. Merge matching numbers to reach 2048.</p>
+          <div class="g2048-actions">
+            <button class="g2048-button primary" type="button" data-restart>New game</button>
+            <button class="g2048-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g2048-hud" aria-label="Game status">
+          <div class="g2048-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="g2048-stat">
+            <span>Best</span>
+            <strong data-best>0</strong>
+          </div>
+          <div class="g2048-stat">
+            <span>Moves</span>
+            <strong data-moves>0</strong>
+          </div>
+          <p class="g2048-status" data-status role="status" aria-live="polite">Join the tiles</p>
+        </div>
+
+        <div class="g2048-stage">
+          <div class="g2048-board-area">
+            <div class="g2048-board" data-board role="grid" aria-label="2048 board"></div>
+            <div class="g2048-overlay" data-overlay hidden>
+              <div class="g2048-dialog" role="dialog" aria-modal="true" aria-labelledby="g2048-overlay-title">
+                <p class="eyebrow" data-overlay-kicker>Number 2048</p>
+                <h2 id="g2048-overlay-title" data-overlay-title>Game over</h2>
+                <p data-overlay-text>No more moves available.</p>
+                <div class="overlay-actions">
+                  <button class="g2048-button" type="button" data-overlay-continue hidden>Keep going</button>
+                  <button class="g2048-button primary" type="button" data-overlay-restart>Try again</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

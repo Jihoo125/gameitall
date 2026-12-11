@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Memory Match - GameItAll</title>
+    <meta
+      name="description"
+      content="Memory Match is a browser puzzle game about flipping cards to find matching pairs in as few moves as possible."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/memory/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="memory.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="memory.js" defer></script>
+  </head>
+  <body class="game-page memory-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="memory-layout">
+      <section class="memory-titlebar" aria-labelledby="memory-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="memory-title">Memory Match</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="memory-game" aria-label="Memory Match game">
+        <div class="memory-toolbar">
+          <p class="memory-hint">Flip two cards at a time and find all eight matching pairs.</p>
+          <div class="memory-actions">
+            <button class="memory-button primary" type="button" data-restart>Restart</button>
+            <button class="memory-button" type="button" data-mute aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <div class="memory-hud" aria-label="Game status">
+          <div class="memory-stat">
+            <span>Moves</span>
+            <strong data-moves>0</strong>
+          </div>
+          <div class="memory-stat">
+            <span>Pairs</span>
+            <strong data-pairs>0/8</strong>
+          </div>
+          <div class="memory-stat">
+            <span>Time</span>
+            <strong data-time>0:00</strong>
+          </div>
+          <div class="memory-stat">
+            <span>Best</span>
+            <strong data-best>—</strong>
+          </div>
+          <p class="memory-status" data-status role="status" aria-live="polite">Find the pairs</p>
+        </div>
+
+        <div class="memory-stage">
+          <div class="memory-board-area">
+            <div class="memory-board" data-board aria-label="Memory cards"></div>
+            <div class="memory-overlay" data-overlay hidden>
+              <div class="memory-dialog" role="dialog" aria-modal="true" aria-labelledby="memory-overlay-title">
+                <p class="eyebrow">Memory Match</p>
+                <h2 id="memory-overlay-title" data-overlay-title>You matched them all!</h2>
+                <p data-overlay-text>Great memory.</p>
+                <div class="overlay-actions">
+                  <button class="memory-button primary" type="button" data-overlay-restart>Play again</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

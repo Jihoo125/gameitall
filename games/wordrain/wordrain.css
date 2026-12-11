@@ -1,0 +1,50 @@
+.rain-wrap {
+  display: grid;
+  gap: 12px;
+  width: min(560px, 100%);
+}
+
+.rain-field {
+  position: relative;
+  height: 320px;
+  border: 1px solid #16203a;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #0b1030, #17325c);
+  overflow: hidden;
+}
+
+.rain-word {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(23, 23, 23, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #ffe17a;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  will-change: transform;
+}
+
+.rain-word.is-pop {
+  transition: transform 150ms ease, opacity 150ms ease;
+  opacity: 0;
+  scale: 1.6;
+}
+
+.rain-input {
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  font-size: 16px;
+  background: var(--canvas);
+  color: var(--text);
+}
+
+.rain-input:focus {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
+}

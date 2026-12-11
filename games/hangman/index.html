@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Word Rescue - GameItAll</title>
+    <meta
+      name="description"
+      content="Word Rescue is a browser word game where you guess a hidden word letter by letter before six wrong guesses run out."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/hangman/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="hangman.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="hangman.js" defer></script>
+  </head>
+  <body class="game-page hangman-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="hangman-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="hangman-title">Word Rescue</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Word Rescue game">
+        <div class="g-toolbar">
+          <p class="g-hint">Guess letters with the keyboard or by tapping. Six wrong guesses and the word is lost.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-new>New word</button>
+            <button class="g-button" type="button" data-mute aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Streak</span>
+            <strong data-streak>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best</span>
+            <strong data-best>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Lives</span>
+            <strong data-lives>6</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="hm-wrap">
+            <p class="hm-word" data-word aria-label="Hidden word"></p>
+            <div class="hm-keys" data-keys aria-label="Letter keyboard"></div>
+          </div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="hangman-overlay-title">
+              <p class="eyebrow" data-overlay-kicker>Word Rescue</p>
+              <h2 id="hangman-overlay-title" data-overlay-title>Word rescued!</h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Next word</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

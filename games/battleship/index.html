@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Battleship - GameItAll</title>
+    <meta
+      name="description"
+      content="Battleship is a browser logic game where you place five ships on an 8x8 grid and trade shots with a hunting computer fleet."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/battleship/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="battleship.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="battleship.js" defer></script>
+  </head>
+  <body class="game-page battleship-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="battleship-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="battleship-title">Battleship</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Battleship game">
+        <div class="g-toolbar">
+          <p class="g-hint">Place your five ships (click cells, press R or Rotate to turn), then fire at the enemy grid. Sink the whole fleet first.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-reset>New game</button>
+            <button class="g-button" type="button" data-autoplace>Auto-place</button>
+            <button class="g-button" type="button" data-rotate>Rotate (R)</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Your shots</span>
+            <strong data-shots>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Your hits</span>
+            <strong data-hits>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Enemy ships left</span>
+            <strong data-enemy-left>5</strong>
+          </div>
+          <div class="g-stat">
+            <span>Your ships left</span>
+            <strong data-fleet-left>5</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="bs-wrap">
+            <div class="bs-side">
+              <p class="bs-label">Your fleet</p>
+              <div class="bs-board bs-own" data-own-board aria-label="Your fleet grid"></div>
+            </div>
+            <div class="bs-side">
+              <p class="bs-label">Enemy waters</p>
+              <div class="bs-board bs-enemy" data-enemy-board aria-label="Enemy waters grid"></div>
+            </div>
+          </div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="battleship-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="battleship-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Play again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

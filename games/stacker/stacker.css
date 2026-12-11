@@ -1,0 +1,14 @@
+.stack-board {
+  display: block;
+  width: min(360px, 100%);
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: #17325c;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.stack-drop {
+  min-width: 180px;
+}

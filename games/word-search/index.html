@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Word Search - GameItAll</title>
+    <meta
+      name="description"
+      content="Word Search is a browser puzzle game where you drag across a 12x12 letter grid to find eight hidden themed words."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/word-search/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="word-search.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="word-search.js" defer></script>
+  </head>
+  <body class="game-page word-search-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="word-search-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="word-search-title">Word Search</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Word Search game">
+        <div class="g-toolbar">
+          <p class="g-hint">Drag across letters — or click the first letter, then the last. Words run in straight lines, any direction.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-reset>New puzzle</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Found</span>
+            <strong data-found>0/8</strong>
+          </div>
+          <div class="g-stat">
+            <span>Time</span>
+            <strong data-time>0s</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best time</span>
+            <strong data-best>—</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="word-search-board" data-board aria-label="Letter grid"></div>
+          <ul class="word-search-words" data-words aria-label="Words to find"></ul>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="word-search-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="word-search-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Play again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

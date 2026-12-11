@@ -1,0 +1,95 @@
+.math-type-wrap {
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+  width: min(440px, 100%);
+}
+
+.math-type-card {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  width: 100%;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 26px 20px;
+  background: var(--canvas);
+  box-shadow: var(--shadow-sm);
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.math-type-card.is-correct {
+  border-color: rgba(62, 207, 142, 0.7);
+  background: rgba(62, 207, 142, 0.1);
+}
+
+.math-type-card.is-wrong {
+  border-color: rgba(220, 38, 38, 0.6);
+  background: rgba(220, 38, 38, 0.07);
+  animation: math-type-shake 300ms ease;
+}
+
+.math-type-level {
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  padding: 3px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.math-type-problem {
+  margin: 0;
+  color: var(--ink);
+  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: clamp(30px, 7vw, 42px);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.math-type-form {
+  display: flex;
+  gap: 10px;
+  width: min(320px, 100%);
+}
+
+.math-type-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 46px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 0 14px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 20px;
+  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.math-type-input:focus {
+  border-color: var(--primary);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(62, 207, 142, 0.2);
+}
+
+.math-type-input:disabled {
+  background: var(--canvas-soft);
+  color: var(--muted);
+}
+
+@keyframes math-type-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+  75% { transform: translateX(-4px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .math-type-card.is-wrong {
+    animation: none;
+  }
+}

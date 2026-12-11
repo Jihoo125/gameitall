@@ -1,0 +1,73 @@
+.reaction-panel {
+  display: grid;
+  place-content: center;
+  gap: 12px;
+  width: min(560px, 100%);
+  min-height: 300px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  text-align: center;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  box-shadow: var(--shadow-md);
+  transition: background 140ms ease, border-color 140ms ease;
+}
+
+.reaction-title {
+  font-size: clamp(30px, 7vw, 54px);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.reaction-sub {
+  font-size: 15px;
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.reaction-panel.is-idle {
+  background: var(--canvas-night);
+  border-color: var(--canvas-night);
+  color: #f5f5f5;
+}
+
+.reaction-panel.is-waiting {
+  background: #7f1d1d;
+  border-color: #7f1d1d;
+  color: #fecaca;
+}
+
+.reaction-panel.is-go {
+  background: var(--primary);
+  border-color: var(--primary-deep);
+  color: #052e1c;
+}
+
+.reaction-panel.is-result {
+  background: var(--canvas-night);
+  border-color: var(--canvas-night);
+  color: #f5f5f5;
+}
+
+.reaction-panel.is-result .reaction-title {
+  color: var(--primary);
+}
+
+.reaction-panel.is-false {
+  background: #450a0a;
+  border-color: #7f1d1d;
+  color: #fca5a5;
+}
+
+.reaction-panel.is-done {
+  background: var(--canvas-night);
+  border-color: var(--canvas-night);
+  color: #f5f5f5;
+}
+
+.reaction-panel:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}

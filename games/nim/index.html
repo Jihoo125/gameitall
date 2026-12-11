@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Nim Match - GameItAll</title>
+    <meta
+      name="description"
+      content="Nim Match is a browser logic game where you remove matches from three rows against an xor-perfect computer in normal or misère play."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/nim/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="nim.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="nim.js" defer></script>
+  </head>
+  <body class="game-page nim-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="nim-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="nim-title">Nim Match</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Nim Match game">
+        <div class="g-toolbar">
+          <p class="g-hint">Click a match to mark how many you take from that row (or use − / +), then Take. Remove any number from one row per turn.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-reset>New game</button>
+            <button class="g-button" type="button" data-misere aria-pressed="false">Misère: off</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Matches left</span>
+            <strong data-left>15</strong>
+          </div>
+          <div class="g-stat">
+            <span>Rounds won</span>
+            <strong data-wins>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Rounds lost</span>
+            <strong data-losses>0</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="nim-wrap">
+            <div class="nim-rows" data-rows aria-label="Match rows"></div>
+            <div class="nim-controls">
+              <button class="g-button" type="button" data-minus aria-label="Take one fewer">−</button>
+              <span class="nim-count" data-count>0</span>
+              <button class="g-button" type="button" data-plus aria-label="Take one more">+</button>
+              <button class="g-button primary" type="button" data-take>Take</button>
+            </div>
+          </div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="nim-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="nim-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Play again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

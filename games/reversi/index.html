@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reversi - GameItAll</title>
+    <meta
+      name="description"
+      content="Reversi is a browser logic game where you flank and flip discs against a positional computer opponent on an 8x8 Othello board."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/reversi/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="reversi.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="reversi.js" defer></script>
+  </head>
+  <body class="game-page reversi-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="reversi-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="reversi-title">Reversi</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Reversi game">
+        <div class="g-toolbar">
+          <p class="g-hint">You play emerald. Place a disc on a hint square to flank and flip CPU discs. No legal move? Your turn passes automatically.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-reset>New game</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>You</span>
+            <strong data-you-count>2</strong>
+          </div>
+          <div class="g-stat">
+            <span>CPU</span>
+            <strong data-cpu-count>2</strong>
+          </div>
+          <div class="g-stat">
+            <span>Empty</span>
+            <strong data-empty>60</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="rv-board" data-board aria-label="Reversi board"></div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="reversi-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="reversi-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Play again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

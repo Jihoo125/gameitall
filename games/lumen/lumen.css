@@ -1,0 +1,438 @@
+:root {
+  --lumen-bg: #10131a;
+  --lumen-bg-soft: #171822;
+  --lumen-panel: rgba(255, 255, 255, 0.08);
+  --lumen-panel-strong: rgba(255, 255, 255, 0.13);
+  --lumen-line: rgba(255, 255, 255, 0.16);
+  --lumen-text: #f8fbff;
+  --lumen-muted: #b1bccb;
+  --lumen-cyan: #70e0ff;
+  --lumen-amber: #f8c14a;
+  --lumen-rose: #ff6b8a;
+  --lumen-green: #6ee7a8;
+}
+
+.lumen-page {
+  background:
+    radial-gradient(circle at 16% 14%, rgba(112, 224, 255, 0.16), transparent 28%),
+    radial-gradient(circle at 86% 20%, rgba(255, 107, 138, 0.12), transparent 25%),
+    linear-gradient(180deg, #f8f9fb 0, #ffffff 560px);
+}
+
+.lumen-layout {
+  display: grid;
+  gap: 24px;
+  padding: 32px 0 80px;
+}
+
+.lumen-titlebar,
+.lumen-toolbar,
+.lumen-status-strip,
+.lumen-actions,
+.lumen-stage,
+.overlay-actions,
+.panel-heading,
+.lumen-scoreline {
+  display: flex;
+  align-items: center;
+}
+
+.lumen-titlebar {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lumen-titlebar h1 {
+  font-size: 48px;
+}
+
+.lumen-game {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  color: var(--lumen-text);
+  background:
+    radial-gradient(circle at 28% 18%, rgba(112, 224, 255, 0.18), transparent 26%),
+    radial-gradient(circle at 80% 72%, rgba(248, 193, 74, 0.13), transparent 28%),
+    linear-gradient(135deg, var(--lumen-bg), #161823 54%, #251926);
+  box-shadow: var(--shadow-lg);
+}
+
+.lumen-toolbar {
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  border-bottom: 1px solid var(--lumen-line);
+  padding: 14px;
+}
+
+.lumen-status-strip {
+  min-width: 0;
+  gap: 10px;
+  color: var(--lumen-muted);
+  font-size: 14px;
+}
+
+.lumen-status-strip span:first-child {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  border: 1px solid rgba(112, 224, 255, 0.52);
+  border-radius: var(--radius-sm);
+  padding: 0 10px;
+  color: var(--lumen-cyan);
+  background: rgba(112, 224, 255, 0.1);
+  font-weight: 600;
+}
+
+.lumen-actions {
+  gap: 8px;
+}
+
+.lumen-game .icon-button {
+  color: var(--lumen-text);
+  border-color: var(--lumen-line);
+  background: var(--lumen-panel);
+}
+
+.lumen-game .icon-button:hover,
+.lumen-game .icon-button:focus-visible {
+  border-color: rgba(112, 224, 255, 0.58);
+  background: var(--lumen-panel-strong);
+}
+
+.lumen-hud {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(230px, 1.25fr);
+  gap: 1px;
+  border-bottom: 1px solid var(--lumen-line);
+  background: var(--lumen-line);
+}
+
+.lumen-stat,
+.lumen-sync {
+  display: grid;
+  gap: 5px;
+  min-width: 0;
+  min-height: 86px;
+  align-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.lumen-stat span,
+.lumen-sync span,
+.panel-heading span,
+.lumen-scoreline span {
+  color: var(--lumen-muted);
+  font-size: 12px;
+}
+
+.lumen-stat strong,
+.lumen-sync strong,
+.panel-heading strong {
+  color: var(--lumen-text);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.lumen-sync i,
+.lumen-meter {
+  display: block;
+  width: 100%;
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.lumen-sync b,
+.lumen-meter span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--lumen-green), var(--lumen-cyan), var(--lumen-amber));
+  box-shadow: 0 0 18px rgba(112, 224, 255, 0.45);
+  transition: width 160ms ease;
+}
+
+.lumen-stage {
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 620px;
+}
+
+.lumen-playfield {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.lumen-canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 100%;
+  min-height: 520px;
+}
+
+.lumen-overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(9, 11, 17, 0.73);
+  backdrop-filter: blur(10px);
+}
+
+.lumen-overlay[hidden] {
+  display: none;
+}
+
+.lumen-dialog {
+  width: min(440px, 100%);
+  border: 1px solid var(--lumen-line);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  background: rgba(16, 19, 26, 0.95);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+}
+
+.lumen-dialog h2 {
+  color: var(--lumen-text);
+  font-size: 34px;
+}
+
+.lumen-dialog p:not(.eyebrow) {
+  margin: 12px 0 0;
+  color: var(--lumen-muted);
+}
+
+.overlay-actions {
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.lumen-button {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--lumen-line);
+  border-radius: var(--radius-sm);
+  padding: 0 16px;
+  color: var(--lumen-text);
+  background: var(--lumen-panel);
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.lumen-button.primary {
+  color: #10131a;
+  border-color: var(--lumen-cyan);
+  background: var(--lumen-cyan);
+}
+
+.lumen-side {
+  display: grid;
+  align-content: stretch;
+  gap: 1px;
+  width: 310px;
+  border-left: 1px solid var(--lumen-line);
+  background: var(--lumen-line);
+}
+
+.lumen-panel {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  padding: 18px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.lumen-log-panel {
+  min-height: 0;
+}
+
+.panel-heading {
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lane-pad {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.lane-pad button {
+  display: grid;
+  place-items: center;
+  min-height: 72px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-sm);
+  color: var(--lumen-text);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.04)),
+    rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  font-size: 22px;
+  font-weight: 700;
+  transition:
+    transform 150ms ease,
+    border-color 150ms ease,
+    background 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.lane-pad button::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--lane-color);
+  box-shadow: 0 0 18px var(--lane-color);
+}
+
+.lane-pad button:hover,
+.lane-pad button:focus-visible,
+.lane-pad button.is-lit {
+  transform: translateY(-1px);
+  border-color: var(--lane-color);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.07)),
+    rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 24px rgba(112, 224, 255, 0.12);
+}
+
+.lumen-scoreline {
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.lumen-scoreline strong {
+  font-size: 18px;
+}
+
+.lumen-log {
+  display: grid;
+  gap: 8px;
+  max-height: 250px;
+  overflow: auto;
+  padding-right: 2px;
+}
+
+.lumen-log p {
+  margin: 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  color: var(--lumen-muted);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 13px;
+}
+
+.lumen-log p:first-child {
+  color: var(--lumen-text);
+  border-color: rgba(112, 224, 255, 0.28);
+}
+
+@media (max-width: 980px) {
+  .lumen-stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .lumen-playfield,
+  .lumen-side {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .lumen-side {
+    width: 100%;
+    border-top: 1px solid var(--lumen-line);
+    border-left: 0;
+  }
+
+  .lumen-canvas {
+    height: 460px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 720px) {
+  .lumen-titlebar,
+  .lumen-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lumen-titlebar h1 {
+    font-size: 34px;
+  }
+
+  .lumen-hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lumen-status-strip {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .lumen-canvas {
+    height: 390px;
+    min-height: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .lumen-game {
+    width: 100%;
+    max-width: 364px;
+    margin-inline: auto;
+  }
+
+  .lumen-stat,
+  .lumen-sync {
+    min-height: 74px;
+    padding: 12px;
+  }
+
+  .lumen-stat strong,
+  .lumen-sync strong {
+    font-size: 19px;
+  }
+
+  .lumen-canvas {
+    width: 100%;
+    max-width: 100%;
+    height: 330px;
+    min-height: 0;
+  }
+
+  .lane-pad button {
+    min-height: 60px;
+  }
+}

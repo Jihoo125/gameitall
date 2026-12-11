@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Codebreaker - GameItAll</title>
+    <meta
+      name="description"
+      content="Codebreaker is a browser logic game where you crack a hidden four-color code in ten guesses using black and white peg clues."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/mastermind/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="mastermind.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="mastermind.js" defer></script>
+  </head>
+  <body class="game-page mastermind-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="mastermind-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="mastermind-title">Codebreaker</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Codebreaker game">
+        <div class="g-toolbar">
+          <p class="g-hint">Pick colors (keys 1–6), fill four slots, then submit (Enter). Black peg = right color, right spot; white peg = right color, wrong spot. Backspace removes.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-reset>New game</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Attempt</span>
+            <strong data-attempt>0 / 10</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best solve</span>
+            <strong data-best>—</strong>
+          </div>
+          <div class="g-stat">
+            <span>Record</span>
+            <strong data-record>0W – 0L</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="mm-wrap">
+            <div class="mm-secret" data-secret aria-label="Secret code"></div>
+            <div class="mm-history" data-history aria-label="Guess history"></div>
+            <div class="mm-entry">
+              <div class="mm-picker" data-picker aria-label="Color picker"></div>
+              <div class="mm-slots" data-slots aria-label="Current guess slots"></div>
+              <div class="mm-controls">
+                <button class="g-button" type="button" data-clear>Clear</button>
+                <button class="g-button primary" type="button" data-submit>Submit guess</button>
+              </div>
+            </div>
+          </div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="mastermind-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="mastermind-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Play again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

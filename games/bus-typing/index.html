@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bus Typing - GameItAll</title>
+    <meta
+      name="description"
+      content="Play Bus Typing on GameItAll in a dedicated browser game page with reload and fullscreen controls."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/bus-typing/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <script src="../../assets/main.js" defer></script>
+  </head>
+  <body class="game-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="player-layout">
+      <section class="player-header" aria-labelledby="game-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="game-title">Bus Typing</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="player-panel" aria-label="Bus Typing player">
+        <div class="player-toolbar">
+          <div>
+            <p class="game-label">Bus Typing</p>
+            <p class="game-source">bustyping.jihoo125.it.kr</p>
+          </div>
+          <div class="tool-buttons">
+            <button class="icon-button" type="button" data-game-reload title="Reload game" aria-label="Reload game">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M20 12a8 8 0 1 1-2.34-5.66"></path>
+                <path d="M20 4v6h-6"></path>
+              </svg>
+            </button>
+            <button class="icon-button" type="button" data-game-fullscreen title="Fullscreen" aria-label="Open fullscreen">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M8 3H3v5"></path>
+                <path d="M16 3h5v5"></path>
+                <path d="M21 16v5h-5"></path>
+                <path d="M3 16v5h5"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="player-frame-shell" data-player-shell>
+          <iframe
+            id="game-frame"
+            title="Bus Typing"
+            src="https://bustyping.jihoo125.it.kr"
+            data-src="https://bustyping.jihoo125.it.kr"
+            loading="eager"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="fullscreen; autoplay; clipboard-read; clipboard-write"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <p class="status-line" data-game-status role="status" aria-live="polite"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

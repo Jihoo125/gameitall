@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dune Dash - GameItAll</title>
+    <meta
+      name="description"
+      content="Dune Dash is a browser arcade runner where you jump over cacti and rocks in an endless desert that keeps getting faster."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/dunerun/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="dunerun.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="dunerun.js" defer></script>
+  </head>
+  <body class="game-page dunerun-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="dunerun-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="dunerun-title">Dune Dash</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Dune Dash game">
+        <div class="g-toolbar">
+          <p class="g-hint">Press Space, tap the scene, or hit Jump to hop over obstacles. The desert speeds up the longer you survive.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-restart>Restart</button>
+            <button class="g-button" type="button" data-mute aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best</span>
+            <strong data-best>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Speed</span>
+            <strong data-speed>1x</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <canvas class="dune-board" data-board width="640" height="260" role="img" aria-label="Dune Dash desert scene"></canvas>
+          <button class="g-button primary dune-jump" type="button" data-jump>Jump</button>
+          <div class="g-overlay" data-overlay>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="dunerun-overlay-title">
+              <p class="eyebrow" data-overlay-kicker>Dune Dash</p>
+              <h2 id="dunerun-overlay-title" data-overlay-title>Run the dunes</h2>
+              <p data-overlay-text>One button, endless desert. Time your jumps over cacti and rock clusters as the pace climbs.</p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Start</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Fluxline Switchboard - GameItAll</title>
+    <meta
+      name="description"
+      content="Fluxline Switchboard is a browser arcade-puzzle game about routing a spark through timed gates and unstable surge lanes."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/fluxline/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="fluxline.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="fluxline-core.js" defer></script>
+    <script src="fluxline.js" defer></script>
+  </head>
+  <body class="game-page fluxline-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="fluxline-layout">
+      <section class="fluxline-titlebar" aria-labelledby="fluxline-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="fluxline-title">Fluxline Switchboard</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="fluxline-game" aria-label="Fluxline Switchboard game">
+        <div class="fluxline-toolbar">
+          <div class="fluxline-status-strip" aria-label="Run status">
+            <span data-state>Live</span>
+            <span data-status>Collect every charge fuse, match gate colors, and reach the relay.</span>
+          </div>
+          <div class="fluxline-actions">
+            <button class="icon-button" type="button" data-pause title="Pause" aria-label="Pause game">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M8 5v14"></path>
+                <path d="M16 5v14"></path>
+              </svg>
+            </button>
+            <button class="icon-button" type="button" data-restart title="Restart" aria-label="Restart game">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M20 12a8 8 0 1 1-2.34-5.66"></path>
+                <path d="M20 4v6h-6"></path>
+              </svg>
+            </button>
+            <button class="fluxline-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="fluxline-hud" aria-label="Game status">
+          <div class="fluxline-stat">
+            <span>Phase</span>
+            <strong data-phase>1</strong>
+          </div>
+          <div class="fluxline-stat">
+            <span>Fuses</span>
+            <strong data-fuses>0/0</strong>
+          </div>
+          <div class="fluxline-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="fluxline-stat">
+            <span>Best</span>
+            <strong data-best>0</strong>
+          </div>
+          <div class="fluxline-energy" aria-label="Spark energy">
+            <span>Energy</span>
+            <strong data-energy-label>100%</strong>
+            <i><b data-energy-meter></b></i>
+          </div>
+        </div>
+
+        <div class="fluxline-stage">
+          <div class="fluxline-playfield">
+            <canvas
+              class="fluxline-canvas"
+              data-canvas
+              width="990"
+              height="720"
+              tabindex="0"
+              role="img"
+              aria-label="Fluxline Switchboard circuit board"
+            ></canvas>
+            <div class="fluxline-overlay" data-overlay hidden>
+              <div class="fluxline-dialog" role="dialog" aria-modal="true" aria-labelledby="fluxline-overlay-title">
+                <p class="eyebrow" data-overlay-kicker></p>
+                <h2 id="fluxline-overlay-title" data-overlay-title></h2>
+                <p data-overlay-text></p>
+                <div class="overlay-actions">
+                  <button class="fluxline-button" type="button" data-overlay-secondary>Resume</button>
+                  <button class="fluxline-button primary" type="button" data-overlay-primary>Restart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="fluxline-side" aria-label="Switchboard controls">
+            <section class="fluxline-panel" aria-label="Polarity controls">
+              <div class="panel-heading">
+                <span>Polarity</span>
+                <strong data-polarity-label>Cyan</strong>
+              </div>
+              <div class="polarity-switch" aria-label="Choose spark polarity">
+                <button type="button" data-polarity="cyan" aria-pressed="true">C</button>
+                <button type="button" data-polarity="magenta" aria-pressed="false">M</button>
+                <button type="button" data-polarity="amber" aria-pressed="false">A</button>
+              </div>
+            </section>
+
+            <section class="fluxline-panel" aria-label="Move spark">
+              <div class="panel-heading">
+                <span>Move</span>
+                <strong>WASD</strong>
+              </div>
+              <div class="move-pad" aria-label="Movement controls">
+                <button type="button" data-move="up" aria-label="Move up">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m18 15-6-6-6 6"></path>
+                  </svg>
+                </button>
+                <button type="button" data-move="left" aria-label="Move left">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m15 18-6-6 6-6"></path>
+                  </svg>
+                </button>
+                <button type="button" data-move="right" aria-label="Move right">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m9 18 6-6-6-6"></path>
+                  </svg>
+                </button>
+                <button type="button" data-move="down" aria-label="Move down">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </button>
+              </div>
+            </section>
+
+            <section class="fluxline-panel fluxline-log-panel" aria-label="Switchboard log">
+              <div class="panel-heading">
+                <span>Board log</span>
+                <strong data-clock>00:00</strong>
+              </div>
+              <div class="fluxline-log" data-log></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

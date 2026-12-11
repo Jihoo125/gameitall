@@ -1,0 +1,55 @@
+.bj-table {
+  display: grid;
+  gap: 18px;
+  width: min(520px, 100%);
+  padding: 20px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, #14231a, #1d3325);
+  border: 1px solid #10201668;
+}
+
+.bj-side {
+  display: grid;
+  gap: 8px;
+}
+
+.bj-label {
+  color: #9fc2ab;
+  font-size: 13px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bj-label b {
+  color: #e6f2e9;
+  font-variant-numeric: tabular-nums;
+}
+
+.bj-hand {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  min-height: 84px;
+}
+
+.bj-card {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 82px;
+  border-radius: 8px;
+  background: #fdfdf8;
+  color: #171717;
+  font-size: 19px;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+}
+
+.bj-card.is-red {
+  color: #c62828;
+}
+
+.bj-card.is-hidden {
+  background: repeating-linear-gradient(45deg, #24b47e, #24b47e 6px, #1d9467 6px, #1d9467 12px);
+}

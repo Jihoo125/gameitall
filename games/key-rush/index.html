@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Key Rush - GameItAll</title>
+    <meta
+      name="description"
+      content="Key Rush is a browser typing game where you hit the shown key as fast as possible to build combos in 45 seconds."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/key-rush/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="key-rush.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="key-rush.js" defer></script>
+  </head>
+  <body class="game-page key-rush-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="key-rush-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="key-rush-title">Key Rush</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Key Rush game">
+        <div class="g-toolbar">
+          <p class="g-hint">Press the key shown on the tile. Streaks of 5 raise your multiplier — misses reset it.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-reset>Restart</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Time left</span>
+            <strong data-time>45s</strong>
+          </div>
+          <div class="g-stat">
+            <span>Combo</span>
+            <strong data-combo>0 · ×1</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best</span>
+            <strong data-best>—</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="key-rush-wrap">
+            <div class="key-rush-tile" data-key aria-live="off">?</div>
+            <p class="key-rush-note">Use your keyboard — press the matching letter or digit.</p>
+            <div class="key-rush-meter" aria-hidden="true"><div class="key-rush-meter-fill" data-meter></div></div>
+          </div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="key-rush-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="key-rush-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Start</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

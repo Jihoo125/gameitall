@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Arrows - GameItAll</title>
+    <meta
+      name="description"
+      content="Arrows is a minimal logic puzzle: remove every arrow by finding the right order. Endless stages are generated from a seed, growing from 4x4 grids to 15x15 mazes."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/arrows/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="arrows.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="arrows.js" defer></script>
+  </head>
+  <body class="game-page arrows-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="arrows-layout">
+      <section class="arrows-titlebar" aria-labelledby="arrows-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="arrows-title">Arrows</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="arrows-game" aria-label="Arrows puzzle game">
+        <div class="arrows-toolbar">
+          <p class="arrows-hint">
+            Tap an arrow to send it flying. It escapes only if its path to the edge is clear —
+            find the right order. <kbd>H</kbd> hint · <kbd>U</kbd> undo.
+          </p>
+          <div class="arrows-actions">
+            <button class="arrows-button" type="button" id="undoBtn" aria-label="Undo last move" title="Undo (U)">↶ Undo</button>
+            <button class="arrows-button" type="button" id="resetBtn" aria-label="Reset options" title="Reset">↺ Reset</button>
+            <button class="arrows-button" type="button" data-mute aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <div class="arrows-hud" aria-label="Game status">
+          <div class="arrows-stat">
+            <span>Stage</span>
+            <strong id="levelLabel">1</strong>
+          </div>
+          <div class="arrows-stat">
+            <span>Arrows left</span>
+            <strong id="remainingLabel">0</strong>
+          </div>
+          <div class="arrows-stat">
+            <span>Moves</span>
+            <strong id="movesLabel">0</strong>
+          </div>
+          <p class="arrows-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="arrows-stage">
+          <div class="board-wrap">
+            <div class="board" id="board" aria-label="Puzzle board"></div>
+            <div class="complete" id="completePanel" hidden>
+              <div class="complete-card" role="dialog" aria-modal="true" aria-labelledby="completeText">
+                <p class="eyebrow">Solved</p>
+                <strong id="completeText">Perfect flow.</strong>
+                <button class="arrows-button primary" id="nextBtn" type="button">Next stage</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="arrows-controls">
+          <button class="arrows-button" id="hintBtn" type="button">Hint</button>
+          <button class="arrows-button" id="prevLevelBtn" type="button">Previous</button>
+          <button class="arrows-button" id="nextLevelBtn" type="button">Next</button>
+        </div>
+
+        <div class="arrows-meta">
+          <div class="level-card">
+            <p class="eyebrow">World 01</p>
+            <h2 id="levelName">Quiet Exit</h2>
+            <p id="levelFlavor"></p>
+          </div>
+          <div class="rule-list">
+            <h2>Rules</h2>
+            <p>An arrow flies in the direction it points. If its path to the edge is empty, it leaves the board.</p>
+            <p>If another arrow blocks the path, it bumps and stays. Reorder your removals to clear every arrow.</p>
+          </div>
+        </div>
+
+        <div class="level-strip" id="levelStrip" aria-label="Stage select"></div>
+      </section>
+    </main>
+
+    <dialog class="reset-dialog" id="resetDialog" aria-labelledby="resetTitle">
+      <form method="dialog">
+        <p class="eyebrow">Reset</p>
+        <h2 id="resetTitle">Choose a reset</h2>
+        <p>Restart just this stage, or wipe all cleared stages and unlocks back to the beginning.</p>
+        <div class="reset-actions">
+          <button class="arrows-button" id="restartStageBtn" value="stage" type="button">Restart this stage</button>
+          <button class="arrows-button danger" id="resetAllBtn" value="all" type="button">Reset all progress</button>
+          <button class="arrows-button" value="cancel" type="submit">Cancel</button>
+        </div>
+      </form>
+    </dialog>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

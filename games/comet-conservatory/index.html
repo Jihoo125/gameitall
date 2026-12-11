@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Comet Conservatory - GameItAll</title>
+    <meta name="description" content="Guide a glass conservatory beneath falling comets. Catch the glow, avoid solar flares, and grow a luminous score.">
+    <link rel="canonical" href="https://gameitall.pe.kr/games/comet-conservatory/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="comet-conservatory.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="comet-conservatory.js" defer></script>
+  </head>
+  <body class="game-page comet-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home"><span class="brand-mark" aria-hidden="true">G</span><span>GameItAll</span></a>
+      <nav class="site-nav" aria-label="Primary navigation"><a href="../">Games</a><a href="../../tools/">Tools</a><a href="../../privacy.html">Privacy</a><a href="../../contact.html">Contact</a></nav>
+    </header>
+
+    <main class="comet-layout">
+      <section class="comet-titlebar" aria-labelledby="comet-title">
+        <div><p class="eyebrow">Night shift</p><h1 id="comet-title">Comet Conservatory</h1></div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="comet-game" aria-label="Comet Conservatory game">
+        <div class="comet-toolbar">
+          <p><span class="live-dot" aria-hidden="true"></span><span data-status>Gather the gentle comets. Let flares pass.</span></p>
+          <div><button type="button" class="comet-icon" data-pause aria-label="Pause game">Ⅱ</button><button type="button" class="comet-icon" data-restart aria-label="Restart game">↻</button><button type="button" class="comet-icon" data-mute aria-pressed="false">Mute</button></div>
+        </div>
+        <div class="comet-hud" aria-label="Game status">
+          <div><span>Time</span><strong data-time>60</strong></div>
+          <div><span>Score</span><strong data-score>0</strong></div>
+          <div><span>Combo</span><strong data-combo>×1</strong></div>
+          <div><span>Best</span><strong data-best>0</strong></div>
+        </div>
+        <div class="comet-stage">
+          <div class="comet-board">
+            <canvas data-canvas width="900" height="540" tabindex="0" role="img" aria-label="Comet Conservatory. Use left and right arrows or A and D to move the glasshouse."></canvas>
+            <div class="comet-overlay" data-overlay hidden>
+              <div role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+                <p class="eyebrow" data-overlay-kicker>Run complete</p><h2 id="overlay-title" data-overlay-title>Conservatory closed</h2><p data-overlay-text></p>
+                <button type="button" class="comet-button" data-overlay-button>Grow another garden</button>
+              </div>
+            </div>
+          </div>
+          <aside class="comet-aside" aria-label="How to play">
+            <section><p class="eyebrow">How it works</p><h2>Harvest the sky.</h2><p>Catch blue, gold, and violet comets in your glasshouse. Each clean catch grows your combo.</p></section>
+            <section class="flare-note"><span aria-hidden="true">✦</span><div><strong>Mind the flare</strong><p>Red solar flares break the combo and cost 120 points.</p></div></section>
+            <div class="comet-controls" aria-label="Movement controls"><button type="button" data-move="left" aria-label="Move left">←</button><span>Move<br><kbd>←</kbd> <kbd>→</kbd></span><button type="button" data-move="right" aria-label="Move right">→</button></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><p>GameItAll is operated by Jihoo Lee.</p><nav aria-label="Footer navigation"><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms</a><a href="../../contact.html">Contact</a></nav></footer>
+  </body>
+</html>

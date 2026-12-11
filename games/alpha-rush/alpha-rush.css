@@ -1,0 +1,119 @@
+.alpha-rush-wrap {
+  display: grid;
+  gap: 20px;
+  justify-items: center;
+  width: min(640px, 100%);
+  padding: 8px 0;
+}
+
+.alpha-rush-tile {
+  display: grid;
+  place-items: center;
+  width: clamp(120px, 30vw, 160px);
+  aspect-ratio: 1;
+  border: 1px solid var(--hairline-strong);
+  border-bottom-width: 5px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #ffffff, #f1f5f9);
+  box-shadow: var(--shadow-md);
+  color: var(--ink);
+  font-family: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+  font-size: clamp(64px, 16vw, 92px);
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.alpha-rush-tile.is-pop {
+  animation: alpha-rush-pop 150ms ease;
+}
+
+.alpha-rush-tile.is-shake {
+  animation: alpha-rush-shake 280ms ease;
+  border-color: #dc2626;
+  color: #dc2626;
+}
+
+.alpha-rush-strip {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.alpha-rush-cell {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  color: var(--muted);
+  font-size: clamp(13px, 2.6vw, 17px);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease,
+    transform 120ms ease;
+}
+
+.alpha-rush-cell:hover,
+.alpha-rush-cell:focus-visible {
+  border-color: var(--hairline-strong);
+  transform: translateY(-1px);
+}
+
+.alpha-rush-cell.is-done {
+  border-color: rgba(62, 207, 142, 0.6);
+  background: rgba(62, 207, 142, 0.16);
+  color: var(--primary-deep);
+}
+
+.alpha-rush-cell.is-current {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.alpha-rush-cell.is-error {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.12);
+  color: #dc2626;
+}
+
+.alpha-rush-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+@keyframes alpha-rush-pop {
+  0% { transform: scale(0.9); }
+  60% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes alpha-rush-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+  75% { transform: translateX(-4px); }
+}
+
+@media (max-width: 560px) {
+  .alpha-rush-strip {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alpha-rush-tile.is-pop,
+  .alpha-rush-tile.is-shake {
+    animation: none;
+  }
+}

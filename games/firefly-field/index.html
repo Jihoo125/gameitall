@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Firefly Field - GameItAll</title>
+    <meta name="description" content="Guide a lantern through a midnight meadow and gather glowing fireflies in this gentle browser arcade game.">
+    <link rel="canonical" href="https://gameitall.pe.kr/games/firefly-field/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="firefly-field.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="firefly-field.js" defer></script>
+  </head>
+  <body class="game-page firefly-page">
+    <header class="site-header"><a class="brand" href="../../index.html" aria-label="GameItAll home"><span class="brand-mark" aria-hidden="true">G</span><span>GameItAll</span></a><nav class="site-nav" aria-label="Primary navigation"><a href="../">Games</a><a href="../../tools/">Tools</a><a href="../../privacy.html">Privacy</a><a href="../../contact.html">Contact</a></nav></header>
+    <main class="firefly-layout">
+      <section class="firefly-titlebar" aria-labelledby="firefly-title"><div><p class="eyebrow">Night arcade</p><h1 id="firefly-title">Firefly Field</h1></div><a class="back-link" href="../">Back to games</a></section>
+      <section class="firefly-game" aria-label="Firefly Field game">
+        <div class="firefly-toolbar"><p data-message aria-live="polite">Gather the golden lights. Avoid the blue moths.</p><div><button type="button" data-mute aria-pressed="false">Mute</button><button type="button" data-pause>Pause</button><button type="button" data-restart>New walk</button></div></div>
+        <div class="firefly-hud" aria-label="Game status"><div><span>Lights</span><strong data-score>0</strong></div><div><span>Streak</span><strong data-streak>0</strong></div><div><span>Best</span><strong data-best>0</strong></div><div class="time-stat"><span>Night left</span><i><b data-time></b></i></div></div>
+        <div class="firefly-stage"><canvas data-canvas width="960" height="580" tabindex="0" role="img" aria-label="A moonlit meadow. Use arrow keys, WASD, or touch to move the lantern and collect gold fireflies while avoiding blue moths."></canvas><div class="firefly-overlay" data-overlay><div class="firefly-dialog"><p class="eyebrow" data-overlay-kicker>Tonight's walk</p><h2 data-overlay-title>Follow the glow</h2><p data-overlay-copy>Move your lantern through the meadow. Collect fireflies to grow your streak, but blue moths scatter the light.</p><button type="button" data-play>Light the lantern</button></div></div></div>
+        <p class="firefly-help">Controls: <kbd>←</kbd> <kbd>↑</kbd> <kbd>→</kbd> <kbd>↓</kbd> or <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> · Tap or drag on touch screens · <kbd>Space</kbd> pauses</p>
+      </section>
+    </main>
+    <footer class="site-footer"><p>GameItAll is operated by Jihoo Lee.</p><nav aria-label="Footer navigation"><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms</a><a href="../../contact.html">Contact</a></nav></footer>
+  </body>
+</html>

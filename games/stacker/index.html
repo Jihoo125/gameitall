@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sky Stack - GameItAll</title>
+    <meta
+      name="description"
+      content="Sky Stack is a browser arcade game about dropping sliding blocks to build the tallest tower, slicing off any overhang as you climb."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/stacker/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="stacker.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="stacker.js" defer></script>
+  </head>
+  <body class="game-page stacker-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="stacker-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="stacker-title">Sky Stack</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Sky Stack game">
+        <div class="g-toolbar">
+          <p class="g-hint">Press Space, click the tower, or tap Drop to place the sliding block. Overhang gets sliced off.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-restart>Restart</button>
+            <button class="g-button" type="button" data-mute aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Height</span>
+            <strong data-height>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Perfect</span>
+            <strong data-perfect>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best</span>
+            <strong data-best>0</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <canvas class="stack-board" data-board width="360" height="520" role="img" aria-label="Sky Stack tower"></canvas>
+          <button class="g-button primary stack-drop" type="button" data-drop>Drop block</button>
+          <div class="g-overlay" data-overlay>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="stacker-overlay-title">
+              <p class="eyebrow" data-overlay-kicker>Sky Stack</p>
+              <h2 id="stacker-overlay-title" data-overlay-title>Build the tower</h2>
+              <p data-overlay-text>Each block slides across the top of your tower. Drop it as close to center as you can. Miss completely and the tower falls.</p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Start</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

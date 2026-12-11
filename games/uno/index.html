@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Color Clash - GameItAll</title>
+    <meta
+      name="description"
+      content="Color Clash is a browser logic card game: match colors and numbers, throw skips and wilds, and empty your hand before the CPU."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/uno/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="uno.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="uno.js" defer></script>
+  </head>
+  <body class="game-page uno-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="uno-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="uno-title">Color Clash</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Color Clash game">
+        <div class="g-toolbar">
+          <p class="g-hint">Match the top card by color or number/symbol. No playable card? Draw one — you may play it at once.</p>
+          <div class="g-actions">
+            <button class="g-button primary" type="button" data-reset>New game</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Your cards</span>
+            <strong data-you-count>7</strong>
+          </div>
+          <div class="g-stat">
+            <span>CPU cards</span>
+            <strong data-cpu-count>7</strong>
+          </div>
+          <div class="g-stat">
+            <span>Wins</span>
+            <strong data-wins>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Losses</span>
+            <strong data-losses>0</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="uno-table">
+            <div class="uno-side">
+              <div class="uno-side-label">
+                <span>CPU</span>
+                <span class="uno-badge" data-cpu-uno hidden>UNO!</span>
+              </div>
+              <div class="uno-cpu-hand" data-cpu-hand aria-label="CPU hand"></div>
+            </div>
+
+            <div class="uno-middle">
+              <button class="uno-deck" type="button" data-deck-pile aria-label="Draw a card from the deck">
+                <span class="uno-deck-count" data-deck-count>0</span>
+              </button>
+              <div class="uno-discard" data-discard aria-label="Discard pile top card"></div>
+              <div class="uno-color-chip">
+                <span class="uno-dot" data-color-dot aria-hidden="true"></span>
+                <span data-color-name>—</span>
+              </div>
+            </div>
+
+            <div class="uno-picker" data-picker hidden role="group" aria-label="Choose a color for your wild">
+              <button class="uno-pick uno-red" type="button" data-pick-color="red">Red</button>
+              <button class="uno-pick uno-yellow" type="button" data-pick-color="yellow">Yellow</button>
+              <button class="uno-pick uno-green" type="button" data-pick-color="green">Green</button>
+              <button class="uno-pick uno-blue" type="button" data-pick-color="blue">Blue</button>
+            </div>
+
+            <div class="uno-side">
+              <div class="uno-side-label">
+                <span>You</span>
+                <span class="uno-badge" data-you-uno hidden>UNO!</span>
+              </div>
+              <div class="uno-hand" data-hand aria-label="Your hand"></div>
+              <button class="g-button uno-pass" type="button" data-pass hidden>Pass</button>
+            </div>
+          </div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="uno-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="uno-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Play again</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

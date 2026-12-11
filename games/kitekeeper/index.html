@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kitekeeper - GameItAll</title>
+    <meta name="description" content="Guide a bright kite through sky rings, gather gusts, and keep your flight aloft in this browser arcade game.">
+    <link rel="canonical" href="https://gameitall.pe.kr/games/kitekeeper/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="kitekeeper.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="kitekeeper.js" defer></script>
+  </head>
+  <body class="game-page kite-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home"><span class="brand-mark" aria-hidden="true">G</span><span>GameItAll</span></a>
+      <nav class="site-nav" aria-label="Primary navigation"><a href="../">Games</a><a href="../../tools/">Tools</a><a href="../../privacy.html">Privacy</a><a href="../../contact.html">Contact</a></nav>
+    </header>
+    <main class="kite-layout">
+      <section class="kite-titlebar" aria-labelledby="kite-title">
+        <div><p class="eyebrow">Sky arcade</p><h1 id="kite-title">Kitekeeper</h1></div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+      <section class="kite-game" aria-label="Kitekeeper game">
+        <div class="kite-toolbar"><p data-message aria-live="polite">Thread the rings. Catch a gust before your wind runs out.</p><div><button type="button" data-mute aria-pressed="false">Mute</button><button type="button" data-pause>Pause</button><button type="button" data-restart>New flight</button></div></div>
+        <div class="kite-hud" aria-label="Flight status"><div><span>Score</span><strong data-score>0</strong></div><div><span>Rings</span><strong data-rings>0</strong></div><div><span>Best</span><strong data-best>0</strong></div><div class="wind-stat"><span>Wind</span><i><b data-wind></b></i></div></div>
+        <div class="kite-stage">
+          <canvas class="kite-canvas" width="960" height="580" data-canvas tabindex="0" role="img" aria-label="A sky scene. Use left and right arrow keys to guide a kite through glowing rings."></canvas>
+          <div class="kite-overlay" data-overlay><div class="kite-dialog"><p class="eyebrow" data-overlay-kicker>Ready to fly</p><h2 data-overlay-title>Keep the kite aloft</h2><p data-overlay-copy>Use the arrow keys, A and D, or drag across the sky. Pass through rings to build score and catch gold gusts to restore wind.</p><button type="button" data-play>Take flight</button></div></div>
+        </div>
+        <p class="kite-help">Controls: <kbd>←</kbd> <kbd>→</kbd> or <kbd>A</kbd> <kbd>D</kbd> · Drag or tap the sky on touch screens · <kbd>Space</kbd> pauses</p>
+      </section>
+    </main>
+    <footer class="site-footer"><p>GameItAll is operated by Jihoo Lee.</p><nav aria-label="Footer navigation"><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms</a><a href="../../contact.html">Contact</a></nav></footer>
+  </body>
+</html>

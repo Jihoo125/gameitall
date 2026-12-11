@@ -1,0 +1,62 @@
+.gm-board {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 3px;
+  width: min(500px, 100%);
+  padding: 8px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+  box-shadow: var(--shadow-sm);
+}
+
+.gm-cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  cursor: pointer;
+  padding: 8%;
+  display: grid;
+  place-items: center;
+  transition: transform 100ms ease, border-color 100ms ease, background 100ms ease;
+}
+
+.gm-cell:hover:not(:disabled),
+.gm-cell:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+  background: var(--canvas-soft);
+}
+
+.gm-cell:disabled {
+  cursor: default;
+}
+
+.gm-cell.is-last {
+  border-color: var(--primary-deep);
+  box-shadow: 0 0 0 2px rgba(62, 207, 142, 0.45);
+}
+
+.gm-cell.is-win {
+  border-color: var(--primary-deep);
+  background: rgba(62, 207, 142, 0.18);
+}
+
+.gm-stone {
+  width: 100%;
+  height: 100%;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.gm-stone.gm-you {
+  background: radial-gradient(circle at 34% 30%, #6fe3ae, #3ecf8e 58%, #24b47e);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.22);
+}
+
+.gm-stone.gm-cpu {
+  background: radial-gradient(circle at 34% 30%, #4b4b4b, #262626 58%, #171717);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.4);
+}

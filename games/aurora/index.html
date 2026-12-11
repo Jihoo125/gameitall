@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aurora Orchard - GameItAll</title>
+    <meta
+      name="description"
+      content="Aurora Orchard is a browser arcade game about riding orbit lanes, harvesting aurora seeds, and dodging sparks."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/aurora/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="aurora.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="aurora-core.js" defer></script>
+    <script src="aurora.js" defer></script>
+  </head>
+  <body class="game-page aurora-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="aurora-layout">
+      <section class="aurora-titlebar" aria-labelledby="aurora-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="aurora-title">Aurora Orchard</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="aurora-game" aria-label="Aurora Orchard game">
+        <div class="aurora-toolbar">
+          <div class="aurora-orbits" aria-label="Orbit lane">
+            <span class="orbit-dot" data-lane-dot="0"></span>
+            <span class="orbit-dot" data-lane-dot="1"></span>
+            <span class="orbit-dot" data-lane-dot="2"></span>
+          </div>
+          <div class="aurora-actions">
+            <button class="icon-button" type="button" data-lane-in title="Inner orbit" aria-label="Move to inner orbit">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m18 15-6-6-6 6"></path>
+              </svg>
+            </button>
+            <button class="icon-button" type="button" data-lane-out title="Outer orbit" aria-label="Move to outer orbit">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="m6 9 6 6 6-6"></path>
+              </svg>
+            </button>
+            <button class="icon-button" type="button" data-pause title="Pause" aria-label="Pause game">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M8 5v14"></path>
+                <path d="M16 5v14"></path>
+              </svg>
+            </button>
+            <button class="icon-button" type="button" data-restart title="Restart" aria-label="Restart game">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M20 12a8 8 0 1 1-2.34-5.66"></path>
+                <path d="M20 4v6h-6"></path>
+              </svg>
+            </button>
+            <button class="aurora-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="aurora-hud" aria-label="Game status">
+          <div class="aurora-stat">
+            <span>Wave</span>
+            <strong data-wave>1</strong>
+          </div>
+          <div class="aurora-stat">
+            <span>Seeds</span>
+            <strong data-seeds>0/0</strong>
+          </div>
+          <div class="aurora-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="aurora-stat">
+            <span>Best</span>
+            <strong data-best>0</strong>
+          </div>
+          <div class="aurora-stat">
+            <span>Shield</span>
+            <strong data-shields>3</strong>
+          </div>
+          <p class="aurora-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="aurora-stage">
+          <div class="aurora-playfield">
+            <canvas
+              class="aurora-canvas"
+              data-canvas
+              width="960"
+              height="600"
+              tabindex="0"
+              role="img"
+              aria-label="Aurora Orchard orbit playfield"
+            ></canvas>
+            <div class="aurora-overlay" data-overlay hidden>
+              <div class="aurora-dialog" role="dialog" aria-modal="true" aria-labelledby="aurora-overlay-title">
+                <p class="eyebrow" data-overlay-kicker></p>
+                <h2 id="aurora-overlay-title" data-overlay-title></h2>
+                <p data-overlay-text></p>
+                <div class="overlay-actions">
+                  <button class="aurora-button" type="button" data-overlay-secondary>Resume</button>
+                  <button class="aurora-button primary" type="button" data-overlay-primary>Restart</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="aurora-side" aria-label="Run panels">
+            <section class="aurora-panel" aria-label="Run summary">
+              <div class="panel-heading">
+                <span>Run</span>
+                <strong data-combo>Combo 0</strong>
+              </div>
+              <div class="aurora-meter" aria-hidden="true">
+                <span data-seed-meter></span>
+              </div>
+            </section>
+
+            <section class="aurora-panel aurora-log-panel" aria-label="Field log">
+              <div class="panel-heading">
+                <span>Field log</span>
+                <strong data-state>Live</strong>
+              </div>
+              <div class="aurora-log" data-log></div>
+            </section>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

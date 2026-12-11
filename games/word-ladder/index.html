@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Word Ladder - GameItAll</title>
+    <meta
+      name="description"
+      content="Word Ladder is a browser logic game where you transform one four-letter word into another, changing a single letter per step."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/word-ladder/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="word-ladder.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="word-ladder.js" defer></script>
+  </head>
+  <body class="game-page word-ladder-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="word-ladder-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="word-ladder-title">Word Ladder</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Word Ladder game">
+        <div class="g-toolbar">
+          <p class="g-hint">Change one letter per step — every rung must be a real word. Reach the target in as few steps as par.</p>
+          <div class="g-actions">
+            <button class="g-button" type="button" data-hint>Hint</button>
+            <button class="g-button" type="button" data-undo>Undo</button>
+            <button class="g-button primary" type="button" data-reset>New puzzle</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Steps</span>
+            <strong data-steps>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Par</span>
+            <strong data-par>—</strong>
+          </div>
+          <div class="g-stat">
+            <span>Solved</span>
+            <strong data-solved>0</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="word-ladder-panel">
+            <p class="word-ladder-goal" data-goal>— → —</p>
+            <div class="word-ladder-slots" data-slots aria-label="Letter slots"></div>
+            <form class="word-ladder-form" data-form>
+              <input
+                class="word-ladder-input"
+                data-input
+                type="text"
+                maxlength="4"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                aria-label="Type a four-letter word"
+                placeholder="WORD"
+              >
+              <button class="g-button primary" type="submit" data-submit>Go</button>
+            </form>
+            <ol class="word-ladder-chain" data-chain aria-label="Word chain"></ol>
+          </div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="word-ladder-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="word-ladder-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Next puzzle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

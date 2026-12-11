@@ -1,0 +1,238 @@
+/* Lexicon — Wordle-style deduction game. Uses the shared .g-* shell from assets/styles.css. */
+
+.lexicon-page .g-stage {
+  gap: 18px;
+  padding: clamp(12px, 3vw, 24px);
+}
+
+/* Board */
+.lex-board {
+  display: grid;
+  grid-template-rows: repeat(6, auto);
+  gap: 6px;
+  width: min(360px, 100%);
+}
+
+.lex-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.lex-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 2px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: clamp(20px, 6vw, 30px);
+  font-weight: 600;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.lex-tile.is-filled {
+  border-color: var(--ink-mute);
+}
+
+.lex-tile.is-active {
+  border-color: var(--ink);
+}
+
+/* State colors: dark ink on green/amber, white on grey. */
+.lex-tile[data-state="correct"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--ink);
+}
+
+.lex-tile[data-state="present"] {
+  border-color: #e0a040;
+  background: #e0a040;
+  color: var(--ink);
+}
+
+.lex-tile[data-state="absent"] {
+  border-color: #707070;
+  background: #707070;
+  color: #ffffff;
+}
+
+/* Small non-color state marker (corner symbol). */
+.lex-mark {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.85;
+}
+
+/* Animations */
+.lex-tile.pop {
+  animation: lex-pop 110ms ease;
+}
+
+.lex-row.shake {
+  animation: lex-shake 420ms ease;
+}
+
+.lex-tile.flip {
+  animation: lex-flip 320ms ease;
+}
+
+@keyframes lex-pop {
+  0% { transform: scale(0.86); }
+  60% { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+
+@keyframes lex-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+@keyframes lex-flip {
+  0% { transform: rotateX(0); }
+  50% { transform: rotateX(90deg); }
+  100% { transform: rotateX(0); }
+}
+
+/* Keyboard */
+.lex-keyboard {
+  display: grid;
+  gap: 6px;
+  width: min(500px, 100%);
+}
+
+.lex-keyrow {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.lex-key {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 0 2px;
+  background: var(--hairline-cool);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background 140ms ease, border-color 140ms ease, transform 140ms ease;
+}
+
+.lex-key:hover,
+.lex-key:focus-visible {
+  border-color: var(--hairline-strong);
+  transform: translateY(-1px);
+}
+
+.lex-key.wide {
+  flex: 1.6 1 0;
+  font-size: 11px;
+}
+
+.lex-key[data-state="correct"] {
+  border-color: var(--primary);
+  background: var(--primary);
+  color: var(--ink);
+}
+
+.lex-key[data-state="present"] {
+  border-color: #e0a040;
+  background: #e0a040;
+  color: var(--ink);
+}
+
+.lex-key[data-state="absent"] {
+  border-color: #707070;
+  background: #707070;
+  color: #ffffff;
+}
+
+/* End-of-round distribution chart */
+.lex-distribution {
+  display: grid;
+  gap: 5px;
+  margin: 14px 0 4px;
+  text-align: left;
+}
+
+.lex-dist-row {
+  display: grid;
+  grid-template-columns: 16px 1fr;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.lex-dist-row > span {
+  color: var(--ink-mute);
+  font-weight: 600;
+  text-align: right;
+}
+
+.lex-dist-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 26px;
+  height: 20px;
+  border-radius: 4px;
+  padding: 0 6px;
+  background: var(--hairline-cool);
+  color: var(--ink-mute);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.lex-dist-bar.has-count {
+  background: var(--primary);
+  color: var(--ink);
+}
+
+.lex-dist-bar.is-highlight {
+  background: var(--primary-deep);
+  color: #ffffff;
+}
+
+.lex-share-status {
+  min-height: 20px;
+  margin: 6px 0 0;
+  color: var(--primary-deep);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lex-tile.pop,
+  .lex-row.shake,
+  .lex-tile.flip {
+    animation: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .lex-key {
+    min-height: 40px;
+    font-size: 13px;
+  }
+
+  .lex-key.wide {
+    font-size: 10px;
+  }
+}

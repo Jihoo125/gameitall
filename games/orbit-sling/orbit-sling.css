@@ -1,0 +1,16 @@
+.orbit-canvas {
+  width: min(900px, 100%);
+  height: auto;
+  aspect-ratio: 900 / 560;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: #0b1016;
+  box-shadow: var(--shadow-md);
+  touch-action: none;
+  cursor: pointer;
+  display: block;
+}
+
+.orbit-sling-page .g-stage {
+  background: var(--canvas-soft);
+}

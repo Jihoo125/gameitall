@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Bloom - GameItAll</title>
+  <meta name="description" content="Catch blooming signals before they fade in this calm reflex arcade game.">
+  <link rel="canonical" href="https://gameitall.pe.kr/games/signal-bloom/">
+  <link rel="stylesheet" href="../../assets/styles.css">
+  <link rel="stylesheet" href="signal-bloom.css">
+  <script src="../../assets/sfx.js" defer></script>
+  <script src="signal-bloom.js" defer></script>
+</head>
+<body class="game-page signal-bloom-page">
+  <header class="site-header">
+    <a class="brand" href="../../index.html" aria-label="GameItAll home"><span class="brand-mark" aria-hidden="true">G</span><span>GameItAll</span></a>
+    <nav class="site-nav" aria-label="Primary navigation"><a href="../">Games</a><a href="../../tools/">Tools</a><a href="../../privacy.html">Privacy</a><a href="../../contact.html">Contact</a></nav>
+  </header>
+  <main class="signal-layout">
+    <section class="signal-titlebar"><div><p class="eyebrow">Reflex arcade</p><h1>Signal Bloom</h1><p>Catch a growing signal before it dissolves into the dark.</p></div><a class="back-link" href="../">Back to games</a></section>
+    <section class="signal-game" aria-label="Signal Bloom game">
+      <div class="signal-toolbar"><p data-status aria-live="polite">Press start, then click or tap each blooming signal.</p><div><button class="signal-button" type="button" data-mute aria-pressed="false">Mute</button><button class="signal-button primary" type="button" data-start>Start run</button></div></div>
+      <div class="signal-hud"><div><span>Score</span><strong data-score>0</strong></div><div><span>Streak</span><strong data-streak>0</strong></div><div><span>Best</span><strong data-best>0</strong></div><div><span>Time</span><strong data-time>45.0</strong></div></div>
+      <div class="signal-stage" data-stage tabindex="0" role="application" aria-label="Signal Bloom playfield. Click or tap the glowing signal.">
+        <div class="signal-ambient" aria-hidden="true"></div>
+        <button class="signal-orb" type="button" data-orb aria-label="Catch signal" hidden><span></span></button>
+        <div class="signal-instructions" data-instructions><span class="eyebrow">45 second run</span><h2>Make the dark bloom.</h2><p>Each catch adds time and builds your multiplier. Miss a bloom and the streak resets.</p><button class="signal-button primary" type="button" data-play>Begin</button></div>
+        <div class="signal-overlay" data-overlay hidden><div><p class="eyebrow">Run complete</p><h2 data-result-title>A bright signal</h2><p data-result-copy>Catch another bloom?</p><button class="signal-button primary" type="button" data-replay>Play again</button></div></div>
+      </div>
+      <div class="signal-tip"><span>How to play</span><p>Click glowing circles before the ring closes. Keyboard: press <kbd>Enter</kbd> to start or restart.</p></div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>GameItAll is operated by Jihoo Lee.</p><nav aria-label="Footer navigation"><a href="../../privacy.html">Privacy Policy</a><a href="../../terms.html">Terms</a><a href="../../contact.html">Contact</a></nav></footer>
+</body>
+</html>

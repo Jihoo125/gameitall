@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reflex Rush - GameItAll</title>
+    <meta
+      name="description"
+      content="Reflex Rush is a browser reflex game about tapping targets the instant they pop up, building combos before the clock runs out."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/reflex/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="reflex.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="reflex.js" defer></script>
+  </head>
+  <body class="game-page reflex-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="reflex-layout">
+      <section class="reflex-titlebar" aria-labelledby="reflex-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="reflex-title">Reflex Rush</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="reflex-game" aria-label="Reflex Rush game">
+        <div class="reflex-toolbar">
+          <p class="reflex-hint">Tap the green targets fast (or press keys 1–9). Avoid red bombs. Build combos. Esc or P pauses.</p>
+          <div class="reflex-actions">
+            <button class="reflex-button" type="button" data-pause disabled>Pause</button>
+            <button class="reflex-button primary" type="button" data-restart>Restart</button>
+            <button class="reflex-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="reflex-hud" aria-label="Game status">
+          <div class="reflex-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="reflex-stat">
+            <span>Best</span>
+            <strong data-best>0</strong>
+          </div>
+          <div class="reflex-stat">
+            <span>Combo</span>
+            <strong data-combo>x1</strong>
+          </div>
+          <div class="reflex-stat">
+            <span>Time</span>
+            <strong data-time>30</strong>
+          </div>
+          <p class="reflex-status" data-status role="status" aria-live="polite">Ready</p>
+        </div>
+
+        <div class="reflex-stage">
+          <div class="reflex-board-area">
+            <div class="reflex-board" data-board aria-label="Reflex targets"></div>
+            <div class="reflex-overlay" data-overlay>
+              <div class="reflex-dialog" role="dialog" aria-modal="true" aria-labelledby="reflex-overlay-title">
+                <p class="eyebrow" data-overlay-kicker>Reflex Rush</p>
+                <h2 id="reflex-overlay-title" data-overlay-title>Ready?</h2>
+                <p data-overlay-text>You have 30 seconds. Tap targets, dodge bombs, chain combos.</p>
+                <div class="overlay-actions">
+                  <button class="reflex-button primary" type="button" data-overlay-start>Start</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

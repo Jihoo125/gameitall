@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Reel It In - GameItAll</title>
+    <meta
+      name="description"
+      content="Reel It In is a browser reflex fishing game where you hook bites on reaction time and tap to reel fish against a shrinking green zone."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/fishing/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="fishing.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="fishing.js" defer></script>
+  </head>
+  <body class="game-page fishing-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="fishing-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="fishing-title">Reel It In</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Reel It In game">
+        <div class="g-toolbar">
+          <p class="g-hint">Click / Space to cast and hook. While reeling, tap to keep the marker in the green zone. P pauses.</p>
+          <div class="g-actions">
+            <button class="g-button" type="button" data-pause aria-label="Pause game" disabled>&#9208;</button>
+            <button class="g-button primary" type="button" data-reset>New round</button>
+            <button class="g-button" type="button" data-mute>Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Catch weight</span>
+            <strong data-weight>0.0 kg</strong>
+          </div>
+          <div class="g-stat">
+            <span>Fish</span>
+            <strong data-fish>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Time</span>
+            <strong data-time>60s</strong>
+          </div>
+          <div class="g-stat">
+            <span>Best</span>
+            <strong data-best>0.0 kg</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <canvas class="fishing-canvas" data-canvas width="480" height="520" aria-label="Fishing pond"></canvas>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="fishing-overlay-title">
+              <p class="eyebrow" data-overlay-kicker></p>
+              <h2 id="fishing-overlay-title" data-overlay-title></h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Cast</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

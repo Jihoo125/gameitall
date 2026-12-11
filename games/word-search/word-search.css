@@ -1,0 +1,95 @@
+.word-search-board {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  width: min(480px, 100%);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 8px;
+  background: var(--canvas);
+  box-shadow: var(--shadow-sm);
+  touch-action: none;
+  user-select: none;
+}
+
+.word-search-cell {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: clamp(11px, 2.6vw, 16px);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.word-search-cell:hover,
+.word-search-cell:focus-visible {
+  border-color: var(--hairline-strong);
+  background: var(--canvas-soft);
+}
+
+.word-search-cell:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.word-search-cell.is-selecting {
+  border-color: var(--primary-deep);
+  background: rgba(62, 207, 142, 0.3);
+}
+
+.word-search-cell.is-found {
+  border-color: rgba(62, 207, 142, 0.55);
+  background: rgba(62, 207, 142, 0.16);
+  color: var(--primary-deep);
+}
+
+.word-search-cell.is-found.is-selecting {
+  background: rgba(62, 207, 142, 0.34);
+}
+
+.word-search-cell.is-error {
+  border-color: #dc2626;
+  background: rgba(220, 38, 38, 0.14);
+  color: #dc2626;
+}
+
+.word-search-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  width: min(480px, 100%);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.word-search-words li {
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  padding: 6px 10px;
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  box-shadow: var(--shadow-sm);
+}
+
+.word-search-words li.is-found {
+  border-color: rgba(62, 207, 142, 0.55);
+  background: rgba(62, 207, 142, 0.12);
+  color: var(--muted);
+  text-decoration: line-through;
+}

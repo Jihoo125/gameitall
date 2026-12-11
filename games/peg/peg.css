@@ -1,0 +1,66 @@
+.peg-board {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  width: min(400px, 100%);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  padding: 12px;
+  background: var(--canvas);
+  box-shadow: var(--shadow-sm);
+}
+
+.peg-hole {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 1px dashed var(--hairline-strong);
+  border-radius: 50%;
+  background: var(--canvas-soft);
+  cursor: pointer;
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease,
+    box-shadow 120ms ease,
+    background 120ms ease;
+}
+
+.peg-hole.is-void {
+  border: none;
+  background: transparent;
+  cursor: default;
+  pointer-events: none;
+}
+
+.peg-hole.is-peg {
+  border: 1px solid var(--ink);
+  background: radial-gradient(circle at 32% 30%, #52525b, #171717 72%);
+  box-shadow: var(--shadow-sm);
+}
+
+.peg-hole.is-peg:hover,
+.peg-hole.is-peg:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.peg-hole:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--primary);
+}
+
+.peg-hole.is-selected {
+  border-color: var(--primary-deep);
+  box-shadow: 0 0 0 3px rgba(62, 207, 142, 0.55), var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+.peg-hole.is-target {
+  border: 2px dashed var(--primary-deep);
+  background: rgba(62, 207, 142, 0.16);
+}
+
+.peg-hole.is-target:hover,
+.peg-hole.is-target:focus-visible {
+  background: rgba(62, 207, 142, 0.3);
+  transform: scale(1.05);
+}

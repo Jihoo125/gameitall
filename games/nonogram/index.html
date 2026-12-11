@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Picross Mini - GameItAll</title>
+    <meta
+      name="description"
+      content="Picross Mini is a browser logic puzzle where number clues reveal a hidden 5x5 pixel picture, one filled square at a time."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/nonogram/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="nonogram.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="nonogram.js" defer></script>
+  </head>
+  <body class="game-page nonogram-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="g-layout">
+      <section class="g-titlebar" aria-labelledby="nonogram-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="nonogram-title">Picross Mini</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="g-game" aria-label="Picross Mini game">
+        <div class="g-toolbar">
+          <p class="g-hint">Numbers show runs of filled cells per row and column. Click to fill, right-click or Mark mode to flag an empty cell.</p>
+          <div class="g-actions">
+            <button class="g-button" type="button" data-mode aria-pressed="false">Mark mode</button>
+            <button class="g-button primary" type="button" data-new>New puzzle</button>
+            <button class="g-button" type="button" data-mute aria-pressed="false">Mute</button>
+          </div>
+        </div>
+
+        <div class="g-hud" aria-label="Game status">
+          <div class="g-stat">
+            <span>Solved</span>
+            <strong data-solved>0</strong>
+          </div>
+          <div class="g-stat">
+            <span>Moves</span>
+            <strong data-moves>0</strong>
+          </div>
+          <p class="g-status" data-status role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="g-stage">
+          <div class="ng-wrap" data-board aria-label="Picross Mini puzzle"></div>
+          <div class="g-overlay" data-overlay hidden>
+            <div class="g-dialog" role="dialog" aria-modal="true" aria-labelledby="nonogram-overlay-title">
+              <p class="eyebrow" data-overlay-kicker>Picross Mini</p>
+              <h2 id="nonogram-overlay-title" data-overlay-title>Picture complete!</h2>
+              <p data-overlay-text></p>
+              <div class="g-overlay-actions">
+                <button class="g-button primary" type="button" data-overlay-start>Next puzzle</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

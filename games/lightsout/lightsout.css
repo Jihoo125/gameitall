@@ -1,0 +1,39 @@
+.lo-board {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  width: min(380px, 100%);
+  padding: 12px;
+  border-radius: var(--radius-lg);
+  background: #171717;
+  border: 1px solid #0f0f0f;
+}
+
+.lo-tile {
+  aspect-ratio: 1;
+  border: 1px solid #2c2c2c;
+  border-radius: var(--radius-sm);
+  background: #242424;
+  cursor: pointer;
+  padding: 0;
+  transition: background 160ms ease, box-shadow 160ms ease, transform 120ms ease;
+}
+
+.lo-tile:hover:not(:disabled) {
+  transform: translateY(-1px);
+  border-color: #4a4a4a;
+}
+
+.lo-tile:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.lo-tile.is-on {
+  background: radial-gradient(circle at 40% 32%, #ffe873, #ffdb13 60%, #d9b90a);
+  border-color: #ffdb13;
+  box-shadow: 0 0 16px rgba(255, 219, 19, 0.45);
+}
+
+.lo-tile:disabled {
+  cursor: default;
+}

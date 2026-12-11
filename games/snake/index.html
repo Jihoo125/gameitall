@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Snake Run - GameItAll</title>
+    <meta
+      name="description"
+      content="Snake Run is a browser arcade game about steering a snake to eat sparks, grow longer, and avoid crashing into walls or yourself."
+    >
+    <link rel="canonical" href="https://gameitall.pe.kr/games/snake/">
+    <link rel="stylesheet" href="../../assets/styles.css">
+    <link rel="stylesheet" href="snake.css">
+    <script src="../../assets/sfx.js" defer></script>
+    <script src="snake.js" defer></script>
+  </head>
+  <body class="game-page snake-page">
+    <header class="site-header">
+      <a class="brand" href="../../index.html" aria-label="GameItAll home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GameItAll</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="../">Games</a>
+        <a href="../../tools/">Tools</a>
+        <a href="../../privacy.html">Privacy</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </header>
+
+    <main class="snake-layout">
+      <section class="snake-titlebar" aria-labelledby="snake-title">
+        <div>
+          <p class="eyebrow">Now playing</p>
+          <h1 id="snake-title">Snake Run</h1>
+        </div>
+        <a class="back-link" href="../">Back to games</a>
+      </section>
+
+      <section class="snake-game" aria-label="Snake Run game">
+        <div class="snake-toolbar">
+          <p class="snake-hint">Steer with arrow keys or WASD. Eat sparks, grow long, don't crash.</p>
+          <div class="snake-actions">
+            <button class="snake-button" type="button" data-pause>Pause</button>
+            <button class="snake-button" type="button" data-mute>Mute</button>
+            <button class="snake-button primary" type="button" data-restart>Restart</button>
+          </div>
+        </div>
+
+        <div class="snake-hud" aria-label="Game status">
+          <div class="snake-stat">
+            <span>Score</span>
+            <strong data-score>0</strong>
+          </div>
+          <div class="snake-stat">
+            <span>Best</span>
+            <strong data-best>0</strong>
+          </div>
+          <div class="snake-stat">
+            <span>Length</span>
+            <strong data-length>3</strong>
+          </div>
+          <div class="snake-stat">
+            <span>Speed</span>
+            <strong data-speed>1x</strong>
+          </div>
+          <p class="snake-status" data-status role="status" aria-live="polite">Ready</p>
+        </div>
+
+        <div class="snake-stage">
+          <div class="snake-board-area">
+            <canvas class="snake-board" data-board width="480" height="480" aria-label="Snake play field" role="img"></canvas>
+            <div class="snake-overlay" data-overlay hidden>
+              <div class="snake-dialog" role="dialog" aria-modal="true" aria-labelledby="snake-overlay-title">
+                <p class="eyebrow" data-overlay-kicker>Snake Run</p>
+                <h2 id="snake-overlay-title" data-overlay-title>Ready to run?</h2>
+                <p data-overlay-text>Use the arrow keys or WASD to steer. Eat sparks to grow.</p>
+                <div class="overlay-actions">
+                  <button class="snake-button primary" type="button" data-overlay-start>Start</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="snake-pad" aria-label="Touch controls">
+            <button class="snake-pad-button" type="button" data-dir="up" aria-label="Move up">&#9650;</button>
+            <button class="snake-pad-button" type="button" data-dir="left" aria-label="Move left">&#9664;</button>
+            <button class="snake-pad-button" type="button" data-dir="down" aria-label="Move down">&#9660;</button>
+            <button class="snake-pad-button" type="button" data-dir="right" aria-label="Move right">&#9654;</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>GameItAll is operated by Jihoo Lee.</p>
+      <nav aria-label="Footer navigation">
+        <a href="../../privacy.html">Privacy Policy</a>
+        <a href="../../terms.html">Terms</a>
+        <a href="../../contact.html">Contact</a>
+      </nav>
+    </footer>
+  </body>
+</html>

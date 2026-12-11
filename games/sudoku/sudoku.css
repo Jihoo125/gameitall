@@ -1,0 +1,153 @@
+.sudoku-difficulty {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.sudoku-diff {
+  min-height: 36px;
+  font-size: 13px;
+}
+
+.sudoku-diff.is-active {
+  border-color: var(--primary);
+  background: rgba(62, 207, 142, 0.16);
+  color: var(--primary-deep);
+  font-weight: 600;
+}
+
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  width: min(440px, 100%);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.sudoku-cell {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: clamp(16px, 4vw, 24px);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.sudoku-cell.is-box-right {
+  border-right: 2px solid var(--ink);
+}
+
+.sudoku-cell.is-box-bottom {
+  border-bottom: 2px solid var(--ink);
+}
+
+.sudoku-cell:hover {
+  background: var(--canvas-soft);
+}
+
+.sudoku-cell:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--primary);
+}
+
+.sudoku-cell.is-fixed {
+  background: var(--canvas-soft);
+  font-weight: 700;
+  cursor: default;
+}
+
+.sudoku-cell.is-peer {
+  background: rgba(62, 207, 142, 0.08);
+}
+
+.sudoku-cell.is-same {
+  background: rgba(62, 207, 142, 0.18);
+}
+
+.sudoku-cell.is-selected {
+  background: rgba(62, 207, 142, 0.28);
+}
+
+.sudoku-cell.is-error {
+  color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+
+.sudoku-cell.is-error.is-selected {
+  background: rgba(220, 38, 38, 0.18);
+}
+
+.sudoku-notes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  height: 100%;
+  font-size: clamp(7px, 1.7vw, 10px);
+  font-weight: 500;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.sudoku-notes span {
+  display: grid;
+  place-items: center;
+}
+
+.sudoku-pad {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  width: min(440px, 100%);
+}
+
+.sudoku-key {
+  min-height: 48px;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  color: var(--ink);
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 120ms ease,
+    border-color 120ms ease,
+    background 120ms ease;
+}
+
+.sudoku-key:hover,
+.sudoku-key:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--primary-deep);
+  background: rgba(62, 207, 142, 0.1);
+}
+
+.sudoku-key.sudoku-erase {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+@media (max-width: 420px) {
+  .sudoku-pad {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .sudoku-key {
+    min-height: 44px;
+    font-size: 18px;
+  }
+}

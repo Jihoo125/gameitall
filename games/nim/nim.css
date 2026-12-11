@@ -1,0 +1,111 @@
+.nim-wrap {
+  display: grid;
+  gap: 16px;
+  width: min(420px, 100%);
+}
+
+.nim-rows {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+  box-shadow: var(--shadow-sm);
+}
+
+.nim-row {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.nim-row-label {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.nim-row-label strong {
+  display: block;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.nim-matches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 64px;
+  align-items: flex-end;
+}
+
+.nim-match {
+  width: 32px;
+  height: 64px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
+  padding: 4px 10px;
+  display: grid;
+  place-items: end center;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.nim-match:hover:not(:disabled),
+.nim-match:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--hairline-strong);
+  background: var(--canvas-soft);
+}
+
+.nim-match:disabled {
+  cursor: default;
+}
+
+.nim-stick {
+  width: 8px;
+  height: 100%;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #dc2626 0 12px, #d9b98c 12px 100%);
+  box-shadow: var(--shadow-sm);
+  pointer-events: none;
+}
+
+.nim-match.is-marked {
+  border-color: var(--primary);
+  background: rgba(62, 207, 142, 0.12);
+}
+
+.nim-match.is-marked .nim-stick {
+  opacity: 0.45;
+}
+
+.nim-empty {
+  color: var(--muted);
+  font-size: 13px;
+  align-self: center;
+}
+
+.nim-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+  box-shadow: var(--shadow-sm);
+}
+
+.nim-count {
+  min-width: 44px;
+  text-align: center;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--ink);
+}

@@ -1,0 +1,123 @@
+.bs-wrap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 18px;
+  width: min(720px, 100%);
+  justify-items: center;
+}
+
+.bs-side {
+  display: grid;
+  gap: 8px;
+  width: min(340px, 100%);
+}
+
+.bs-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.bs-board {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  background: var(--canvas);
+  box-shadow: var(--shadow-sm);
+}
+
+.bs-cell {
+  aspect-ratio: 1;
+  min-width: 0;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-sm);
+  background: var(--canvas);
+  cursor: pointer;
+  padding: 0;
+  position: relative;
+  transition: transform 120ms ease, border-color 120ms ease, background 120ms ease;
+}
+
+.bs-enemy .bs-cell:hover:not(:disabled),
+.bs-enemy .bs-cell:focus-visible,
+.bs-own .bs-cell:hover:not(:disabled),
+.bs-own .bs-cell:focus-visible {
+  transform: translateY(-1px);
+  border-color: var(--ink);
+  box-shadow: var(--shadow-sm);
+}
+
+.bs-cell:disabled {
+  cursor: default;
+}
+
+.bs-cell.is-ship {
+  background: linear-gradient(180deg, rgba(62, 207, 142, 0.35), rgba(62, 207, 142, 0.18));
+  border-color: var(--primary-deep);
+}
+
+.bs-cell.is-preview {
+  background: rgba(62, 207, 142, 0.22);
+  border-color: var(--primary);
+}
+
+.bs-cell.is-blocked {
+  background: rgba(220, 38, 38, 0.16);
+  border-color: #dc2626;
+}
+
+.bs-cell.is-miss {
+  background: var(--canvas-soft);
+  border-color: var(--hairline);
+}
+
+.bs-cell.is-miss::after {
+  content: "";
+  position: absolute;
+  inset: 38%;
+  border-radius: 999px;
+  background: var(--hairline-strong);
+}
+
+.bs-cell.is-hit {
+  background: rgba(220, 38, 38, 0.16);
+  border-color: #dc2626;
+}
+
+.bs-cell.is-hit::after {
+  content: "✕";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #dc2626;
+  font-size: clamp(11px, 2.4vw, 16px);
+  font-weight: 700;
+}
+
+.bs-cell.is-sunk {
+  background: rgba(23, 23, 23, 0.85);
+  border-color: #171717;
+}
+
+.bs-cell.is-sunk::after {
+  color: #ffffff;
+}
+
+.bs-cell.is-reveal {
+  background: rgba(23, 23, 23, 0.12);
+  border-color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .bs-wrap {
+    gap: 14px;
+  }
+}
